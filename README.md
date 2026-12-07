@@ -69,6 +69,10 @@ Set `"type"` on an entry. It defaults to `deb`.
   `downloads`, `version` is informational, and updates arrive with system updates.
   `remove_packages` lists extra packages to remove along with it, e.g.
   `libreoffice-common`, which takes all of LibreOffice with it.
+- **`snap`:** a snap from the Snap Store, such as Chromium. `package` is the snap
+  name, and `"classic": true` installs it with `--classic`. It has no `downloads`,
+  `version` is informational, and snapd keeps it updated. `desktop_id` is usually
+  `<snap>_<app>.desktop`.
 
 ## Adding a release
 

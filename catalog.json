@@ -411,6 +411,76 @@
       "package": "libreoffice-math",
       "desktop_id": "libreoffice-math.desktop",
       "version": "26.8"
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "summary": "A fast, private web browser",
+      "description": "A Chromium-based browser that blocks ads and trackers by default. Works with Chrome extensions.",
+      "developer": "Brave Software",
+      "homepage": "https://brave.com/",
+      "icon": "https://raw.githubusercontent.com/brave/brave-core/master/app/theme/brave/product_logo_256.png",
+      "category": "Internet",
+      "package": "brave-browser",
+      "desktop_id": "brave-browser.desktop",
+      "version": "1.100.62",
+      "downloads": {
+        "amd64": {
+          "url": "https://github.com/brave/brave-browser/releases/download/v1.100.62/brave-browser_1.100.62_amd64.deb",
+          "sha256": "e27933119cbdea1effe55b03177bb83909a414a9776144bd2dd4a2e8ca137155"
+        },
+        "arm64": {
+          "url": "https://github.com/brave/brave-browser/releases/download/v1.100.62/brave-browser_1.100.62_arm64.deb",
+          "sha256": "c93ad0647f3fbde461a0fc2281e74c728ff6422fcef0b54dfb5780dd912dc3a6"
+        }
+      }
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "summary": "The open-source web browser behind Chrome",
+      "description": "The open-source browser project that Google Chrome is built on. Installed as Canonical's official Chromium snap, which keeps itself updated.",
+      "developer": "The Chromium Authors (packaged by Canonical)",
+      "homepage": "https://www.chromium.org/",
+      "icon": "https://raw.githubusercontent.com/chromium/chromium/main/chrome/app/theme/chromium/product_logo_256.png",
+      "category": "Internet",
+      "type": "snap",
+      "package": "chromium",
+      "desktop_id": "chromium_chromium.desktop",
+      "version": "stable"
+    },
+    {
+      "id": "mainline",
+      "name": "Mainline Kernels",
+      "summary": "Install the latest Linux kernels",
+      "description": "Browse, install and remove mainline kernels built by Ubuntu's kernel team, and get notified when new ones come out. Mainline kernels are untested by Ubuntu and unsupported: keep your current kernel installed to fall back on.",
+      "developer": "Brian K. White (bkw777)",
+      "homepage": "https://github.com/bkw777/mainline",
+      "icon": "https://raw.githubusercontent.com/bkw777/mainline/master/share/pixmaps/mainline.svg",
+      "category": "System",
+      "package": "mainline",
+      "desktop_id": "mainline.desktop",
+      "version": "1.4.15",
+      "downloads": {
+        "amd64": {
+          "url": "https://github.com/bkw777/mainline/releases/download/v1.4.15/mainline_1.4.15.0001_noble_amd64.deb",
+          "sha256": "f9ce02e96aca81c3e00cc3262670316d8fa49ad42a350c43d06b6081c03a1db8"
+        }
+      }
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "summary": "Edit photos and create images",
+      "description": "The GNU Image Manipulation Program: photo retouching, image composition, painting and more, with layers, masks, filters and plug-ins. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "The GIMP Team",
+      "homepage": "https://www.gimp.org/",
+      "icon": "https://upload.wikimedia.org/wikipedia/commons/4/45/The_GIMP_icon_-_gnome.svg",
+      "category": "Graphics",
+      "type": "apt",
+      "package": "gimp",
+      "desktop_id": "gimp.desktop",
+      "version": "3.2.6"
     }
   ]
 }
