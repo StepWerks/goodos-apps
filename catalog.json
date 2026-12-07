@@ -1,4 +1,32 @@
 {
   "version": 1,
-  "apps": []
+  "apps": [
+    {
+      "id": "github-desktop",
+      "name": "GitHub Desktop",
+      "summary": "Work with GitHub repositories without the command line",
+      "description": "Clone, commit, branch, and open pull requests from a simple desktop app. This is the community-maintained Linux build of GitHub Desktop.",
+      "developer": "shiftkey (community Linux build)",
+      "homepage": "https://github.com/shiftkey/desktop",
+      "icon": "https://raw.githubusercontent.com/shiftkey/desktop/development/app/static/logos/512x512.png",
+      "category": "Development",
+      "package": "github-desktop",
+      "desktop_id": "github-desktop.desktop",
+      "version": "3.4.12-linux1",
+      "downloads": {
+        "amd64": {
+          "url": "https://github.com/shiftkey/desktop/releases/download/release-3.4.12-linux1/GitHubDesktop-linux-amd64-3.4.12-linux1.deb",
+          "sha256": "15aae09469878038c05ea370857aec47f031b8c348c1f2f08c798f82d883c3ed"
+        },
+        "arm64": {
+          "url": "https://github.com/shiftkey/desktop/releases/download/release-3.4.12-linux1/GitHubDesktop-linux-arm64-3.4.12-linux1.deb",
+          "sha256": "4e5204eef270fe1e3676b340864845e20e63eac8d528fcd6de11e57be0abcc0a"
+        },
+        "armhf": {
+          "url": "https://github.com/shiftkey/desktop/releases/download/release-3.4.12-linux1/GitHubDesktop-linux-armhf-3.4.12-linux1.deb",
+          "sha256": "5c8ce1cb622889c47dd4321ec5117c60498067ca391bae4c7e87cf887c348f56"
+        }
+      }
+    }
+  ]
 }
