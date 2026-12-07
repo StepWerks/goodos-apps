@@ -1,0 +1,67 @@
+# App Center catalog
+
+App Center shows only the apps listed in `catalog.json`. You decide what goes in.
+Publish the file in a GitHub repo. App Center reads it from the raw URL, by default:
+
+    https://raw.githubusercontent.com/StepWerks/goodos-apps/main/catalog.json
+
+To use a different URL, put it in `~/.config/goodos-appcenter/config.json`:
+`{"catalog_url": "https://..."}`. Or set `GOODOS_APPCENTER_CATALOG`; it can be a
+`file://` URL for testing.
+
+## Entry format
+
+```json
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "hello",
+      "name": "Hello",
+      "summary": "One line shown on the card",
+      "description": "Longer text for the details page.",
+      "developer": "StepWerks",
+      "homepage": "https://github.com/StepWerks/hello",
+      "icon": "https://raw.githubusercontent.com/StepWerks/hello/main/icon.png",
+      "category": "Utilities",
+      "package": "hello",
+      "desktop_id": "hello.desktop",
+      "version": "1.0.0",
+      "downloads": {
+        "amd64": {
+          "url": "https://github.com/StepWerks/hello/releases/download/v1.0.0/hello_1.0.0_amd64.deb",
+          "sha256": "64 hex characters"
+        }
+      }
+    }
+  ]
+}
+```
+
+- **Downloads:** each one is a `.deb`, normally a GitHub release asset, keyed by
+  Debian architecture (`amd64`, `arm64`, or `all`). Machines with no matching
+  key don't see the app.
+- **Checks before installing:**
+  - `sha256` is required. App Center won't install a download that doesn't match it.
+  - The `.deb`'s own `Package` field must equal `package`.
+- **Versions:** App Center compares `version` with the installed version to offer
+  updates, so bump it with each release.
+- **`desktop_id`:** lets the details page offer **Open**.
+- **URLs:** they must be `https://`.
+
+## Adding a release
+
+`tools/add-app.py` downloads a release's `.deb` and fills in `package`,
+`version` and `sha256` for you:
+
+    tools/add-app.py catalog.json https://github.com/.../hello_1.0.0_amd64.deb
+
+It adds a new entry, or updates the one with the same package. Fill in the
+text fields by hand, then commit and push.
+
+## Checking the catalog
+
+    tools/validate.py              # format checks only
+    tools/validate.py --download   # also downloads every .deb and checks its sha256, package and version
+
+GitHub Actions runs the full check on every push and pull request.

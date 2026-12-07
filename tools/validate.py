@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Check catalog.json the way App Center reads it. With --download, also
+fetch every .deb and confirm its sha256, package name and version.
+
+usage: validate.py [catalog.json] [--download]
+"""
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+download = "--download" in sys.argv
+path = args[0] if args else "catalog.json"
+problems = []
+
+with open(path) as f:
+    cat = json.load(f)
+if not isinstance(cat.get("apps"), list):
+    sys.exit("catalog: 'apps' must be a list")
+
+ids, pkgs = set(), set()
+for i, app in enumerate(cat["apps"]):
+    where = app.get("id", f"apps[{i}]")
+    def bad(msg):
+        problems.append(f"{where}: {msg}")
+    for key in ("id", "name", "summary", "package", "version", "downloads"):
+        if not app.get(key):
+            bad(f"missing '{key}'")
+    if app.get("id") in ids:
+        bad("duplicate id")
+    if app.get("package") in pkgs:
+        bad("duplicate package")
+    ids.add(app.get("id")); pkgs.add(app.get("package"))
+    for key in ("icon", "homepage"):
+        if app.get(key) and not app[key].startswith("https://"):
+            bad(f"'{key}' must be https://")
+    for arch, dl in (app.get("downloads") or {}).items():
+        url, sha = dl.get("url", ""), dl.get("sha256", "")
+        if not url.startswith("https://"):
+            bad(f"[{arch}] url must be https://")
+        if not re.fullmatch(r"[0-9a-f]{64}", sha):
+            bad(f"[{arch}] sha256 must be 64 lowercase hex characters")
+        if download and url.startswith("https://"):
+            req = urllib.request.Request(url, headers={"User-Agent": "goodos-apps-validate"})
+            try:
+                data = urllib.request.urlopen(req, timeout=120).read()
+            except OSError as e:
+                bad(f"[{arch}] download failed: {e}"); continue
+            if hashlib.sha256(data).hexdigest() != sha:
+                bad(f"[{arch}] sha256 doesn't match the download")
+            with tempfile.NamedTemporaryFile(suffix=".deb") as t:
+                t.write(data); t.flush()
+                def field(n):
+                    return subprocess.run(["dpkg-deb", "-f", t.name, n],
+                                          capture_output=True, text=True).stdout.strip()
+                if field("Package") != app.get("package"):
+                    bad(f"[{arch}] .deb is package '{field('Package')}'")
+                if field("Version") != app.get("version"):
+                    bad(f"[{arch}] .deb is version '{field('Version')}', catalog says '{app.get('version')}'")
+
+for p in problems:
+    print(p)
+print(f"{len(cat['apps'])} apps, {len(problems)} problems")
+sys.exit(1 if problems else 0)
