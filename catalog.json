@@ -27,6 +27,323 @@
           "sha256": "5c8ce1cb622889c47dd4321ec5117c60498067ca391bae4c7e87cf887c348f56"
         }
       }
+    },
+    {
+      "id": "jetbrains-intellij-idea",
+      "name": "IntelliJ IDEA",
+      "summary": "The IDE for Java and Kotlin",
+      "description": "IntelliJ IDEA for Java, Kotlin, Groovy and Scala, with Spring, Jakarta EE, database tools and more. The core features are free; Ultimate features need a JetBrains subscription.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/idea/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/IntelliJ_IDEA_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-intellij-idea",
+      "version": "2026.3.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/idea/idea-2026.3.1.tar.gz",
+          "sha256": "4c7d26bd9241e188f6a419c22d22ce08510fd0a769489573626987bed15ea4f5"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/idea/idea-2026.3.1-aarch64.tar.gz",
+          "sha256": "bef5dfd232464f0d0a872ce520ec473e8a0b16faa9e6ed231610d73d8f58c538"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-pycharm",
+      "name": "PyCharm",
+      "summary": "The Python IDE for data science and web development",
+      "description": "PyCharm for Python, with Django, Flask, Jupyter notebooks and scientific tools. The core features are free; Pro features need a JetBrains subscription.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/pycharm/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/PyCharm_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-pycharm",
+      "version": "2026.3.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/python/pycharm-2026.3.1.tar.gz",
+          "sha256": "7f752e01cb46f2d62849379ba297b59254defd13ed092ba038e30696c10a6fc4"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/python/pycharm-2026.3.1-aarch64.tar.gz",
+          "sha256": "16ebb055a0d1bb3a93f4af187e16c04bda2d67a12a3ce5942e887b17dd42d58c"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-clion",
+      "name": "CLion",
+      "summary": "A cross-platform IDE for C and C++",
+      "description": "CLion for C and C++, with CMake, debugging, embedded development and Rust support. Free for non-commercial use; otherwise needs a JetBrains license.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/clion/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/CLion_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-clion",
+      "version": "2026.3.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/cpp/CLion-2026.3.1.tar.gz",
+          "sha256": "bb85bf190632372e4f7ad9f4addd71d9c952b35d0c2e84231d3782f3bdbcd114"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/cpp/CLion-2026.3.1-aarch64.tar.gz",
+          "sha256": "ff3d2b0e555c0004534d1cb98869f39fe8f99dd4a9e01029bde6cb3fdabd6fe7"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-goland",
+      "name": "GoLand",
+      "summary": "The IDE for Go",
+      "description": "GoLand for Go, with refactoring, debugging, testing and web development tools. Needs a JetBrains license after the trial.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/go/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/GoLand_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-goland",
+      "version": "2026.3.0.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/go/goland-2026.3.0.1.tar.gz",
+          "sha256": "69a4c31fc570b5054e2b848117ca4fd279a8014a1c8550a5a065996ab3964e35"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.tar.gz",
+          "sha256": "bb75db225ebd2c9e7e027153d3524ce87698ec6873aa162dcbcd342b3db183fe"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-webstorm",
+      "name": "WebStorm",
+      "summary": "The JavaScript and TypeScript IDE",
+      "description": "WebStorm for JavaScript, TypeScript, React, Vue, Angular and Node.js. Free for non-commercial use; otherwise needs a JetBrains license.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/webstorm/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/WebStorm_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-webstorm",
+      "version": "2026.3.0.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.tar.gz",
+          "sha256": "ec066b78e09be654444bc16c0fea68607592aa616cceead23ef8ec17a0932f5d"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1-aarch64.tar.gz",
+          "sha256": "021fac7ad63b0944a987bad5e3ae4d8b9a082389c074daebe7fbd0f3f404860e"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-phpstorm",
+      "name": "PhpStorm",
+      "summary": "The PHP IDE",
+      "description": "PhpStorm for PHP, with Laravel, Symfony, WordPress, databases and front-end tools. Needs a JetBrains license after the trial.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/phpstorm/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/PhpStorm_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-phpstorm",
+      "version": "2026.3.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.1.tar.gz",
+          "sha256": "4529210ca070c3f6c94a58a3a922b5c41aad7f0e85e4a1a5fb9c5bb580a7b570"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.1-aarch64.tar.gz",
+          "sha256": "54ccc28d2b4f9e0eac375a9e29ddb009cff117b49132adba8808ba1d3e10dcf0"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-rubymine",
+      "name": "RubyMine",
+      "summary": "The Ruby and Rails IDE",
+      "description": "RubyMine for Ruby and Ruby on Rails, with debugging, testing and database tools. Free for non-commercial use; otherwise needs a JetBrains license.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/ruby/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/RubyMine_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-rubymine",
+      "version": "2026.3.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1.tar.gz",
+          "sha256": "e57a9b824b7876ff80024355ff3165c535440647ca3cc25692515fd8573327a1"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.1-aarch64.tar.gz",
+          "sha256": "7565a17b67f6baa8d009f6a429c40a3087993c6bb0fff75b410d3fc77ba2f9bc"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-rider",
+      "name": "Rider",
+      "summary": "The .NET and game development IDE",
+      "description": "Rider for C#, .NET, ASP.NET, Unity and Unreal Engine. Free for non-commercial use; otherwise needs a JetBrains license.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/rider/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/Rider_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-rider",
+      "version": "2026.3.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1.tar.gz",
+          "sha256": "2109cb6526e951fafd581f94ca5a1409f58623d52160fac77b3b86a19d8731f2"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.1-aarch64.tar.gz",
+          "sha256": "f27da3d0e3878b5e22d553f9ed1def674c7b1a8fe3b443331102acefca7497cd"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-datagrip",
+      "name": "DataGrip",
+      "summary": "An IDE for databases and SQL",
+      "description": "DataGrip for working with SQL and databases: PostgreSQL, MySQL, SQLite, Oracle and many more. Free for non-commercial use; otherwise needs a JetBrains license.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/datagrip/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/DataGrip_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-datagrip",
+      "version": "2026.3.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1.tar.gz",
+          "sha256": "84ec5c6425f6e860294f278c6409b0aad3abb190d1ab563b0c5a83b999983c27"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.1-aarch64.tar.gz",
+          "sha256": "d1166703a8b0adbf518a4244c1303f13e662e6dcb721b6c4317763d61b49552c"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-rustrover",
+      "name": "RustRover",
+      "summary": "The Rust IDE",
+      "description": "RustRover for Rust, with Cargo, debugging and testing. Free for non-commercial use; otherwise needs a JetBrains license.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/rust/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/RustRover_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-rustrover",
+      "version": "2026.3.1.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1.tar.gz",
+          "sha256": "fdc47941292bcda56ff6e1f165ae1f8bab70b3e34803d3a0e9ab144a15216ad6"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/rustrover/RustRover-2026.3.1.1-aarch64.tar.gz",
+          "sha256": "7ad87ac25a4ac9f41e6d2ab34e08d4096bd69ad5125d5ecd05e67229060e0fdc"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-dataspell",
+      "name": "DataSpell",
+      "summary": "An IDE for data analysis",
+      "description": "DataSpell for data science in Python and R, with Jupyter notebooks and interactive data tools. Needs a JetBrains license after the trial.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/dataspell/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/DataSpell_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-dataspell",
+      "version": "2026.1.3.2",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/python/dataspell-2026.1.3.2.tar.gz",
+          "sha256": "651a8ff40cac44e6f03e257629258d4e484bf1eba58c0c0c82edb9d0e3812760"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/python/dataspell-2026.1.3.2-aarch64.tar.gz",
+          "sha256": "f26e5e84fdf32a0bf991ab4b63183c1a2c6312941a0373e75c81f0e9d118ca0b"
+        }
+      }
+    },
+    {
+      "id": "jetbrains-mps",
+      "name": "MPS",
+      "summary": "Build domain-specific languages",
+      "description": "JetBrains MPS, a language workbench for designing domain-specific languages. Free and open source.",
+      "developer": "JetBrains",
+      "homepage": "https://www.jetbrains.com/mps/",
+      "icon": "https://resources.jetbrains.com/storage/products/company/brand/logos/MPS_icon.svg",
+      "category": "Development",
+      "type": "tarball",
+      "package": "jetbrains-mps",
+      "version": "2026.2.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1.tar.gz",
+          "sha256": "1267eb27e4de59338c77a022471e2968802935456939e6762bca16043a30d276"
+        },
+        "arm64": {
+          "url": "https://download.jetbrains.com/mps/2026.2/MPS-2026.2.1-aarch64.tar.gz",
+          "sha256": "ae5dc0915142ebcf6dd34c73c3406a043794eeace5a73b1d71a71553df02722b"
+        }
+      }
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "summary": "Microsoft's code editor",
+      "description": "A lightweight but powerful source code editor with built-in Git, debugging and a huge extension marketplace. Installing it also adds Microsoft's apt repository, so it keeps itself updated with system updates.",
+      "developer": "Microsoft",
+      "homepage": "https://code.visualstudio.com/",
+      "icon": "https://raw.githubusercontent.com/microsoft/vscode/main/resources/linux/code.png",
+      "category": "Development",
+      "package": "code",
+      "desktop_id": "code.desktop",
+      "version": "1.149.0-1796167719",
+      "downloads": {
+        "amd64": {
+          "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/fd90a6deb021003d28f232fd2199a70348aa3d28/code_1.149.0-1796167719_amd64.deb",
+          "sha256": "8a0c1d93050d34d35efee5814ac69b55f14ff175f5f05ebfde448850b0f3ad72"
+        },
+        "arm64": {
+          "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/fd90a6deb021003d28f232fd2199a70348aa3d28/code_1.149.0-1796167586_arm64.deb",
+          "sha256": "f17218b7b90e88deabddf283e3969cc26c7d43e75a6e2bfb711adbc88e643e99",
+          "version": "1.149.0-1796167586"
+        }
+      }
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "summary": "The free office suite",
+      "description": "Writer, Calc, Impress, Draw, Base and Math: a complete office suite that opens and saves Microsoft Office files. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "The Document Foundation",
+      "homepage": "https://www.libreoffice.org/",
+      "icon": "https://raw.githubusercontent.com/LibreOffice/core/master/sysui/desktop/icons/hicolor/256x256/apps/main.png",
+      "category": "Office",
+      "type": "apt",
+      "package": "libreoffice",
+      "remove_packages": [
+        "libreoffice-common"
+      ],
+      "desktop_id": "libreoffice-startcenter.desktop",
+      "version": "26.8"
     }
   ]
 }

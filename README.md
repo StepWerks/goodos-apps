@@ -49,8 +49,26 @@ To use a different URL, put it in `~/.config/goodos-appcenter/config.json`:
 - **`category`:** one of Development, Graphics, Internet, Office, Audio & Video,
   Games, Education, Science, Utilities, System, Other. App Center's Explore tab
   has a button for each category that has apps.
+- **Per-architecture versions:** a download can carry its own `"version"`. Use it
+  when builds differ by architecture; it overrides the app's `version` on that
+  machine.
 - **`desktop_id`:** lets the details page offer **Open**.
 - **URLs:** they must be `https://`.
+
+## Install types
+
+Set `"type"` on an entry. It defaults to `deb`.
+
+- **`deb`:** a `.deb` download, installed with apt. The examples above use this type.
+- **`tarball`:** a `.tar.gz` archive, such as a JetBrains IDE. It is extracted to
+  `/opt/goodos-apps/<package>`, and its launcher is written to
+  `/usr/local/share/applications/goodos-<package>.desktop`. The launcher, icon and
+  window class come from the archive's `product-info.json`. `version` is what App
+  Center compares to offer updates.
+- **`apt`:** a package from Ubuntu's own archive, such as LibreOffice. It has no
+  `downloads`, `version` is informational, and updates arrive with system updates.
+  `remove_packages` lists extra packages to remove along with it, e.g.
+  `libreoffice-common`, which takes all of LibreOffice with it.
 
 ## Adding a release
 
@@ -65,6 +83,7 @@ text fields by hand, then commit and push.
 ## Checking the catalog
 
     tools/validate.py              # format checks only
-    tools/validate.py --download   # also downloads every .deb and checks its sha256, package and version
+    tools/validate.py --download       # also downloads every .deb and checks its sha256, package and version
+    tools/validate.py --download-all   # ...and every tarball too (JetBrains: ~1 GB each)
 
 GitHub Actions runs the full check on every push and pull request.
