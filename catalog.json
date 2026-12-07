@@ -504,6 +504,20 @@
           "sha256": "75e08814cc8efe784ddad3265cad27ae2a1aaa5a5f935c95a7f25be0a54eca24"
         }
       }
+    },
+    {
+      "id": "gnumeric",
+      "name": "Gnumeric",
+      "summary": "A fast, lightweight spreadsheet",
+      "description": "A spreadsheet that starts quickly and calculates accurately, with hundreds of functions and solid support for Excel, LibreOffice and other file formats. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "The GNOME Project",
+      "homepage": "https://www.gnumeric.org/",
+      "icon": "https://raw.githubusercontent.com/GNOME/gnumeric/master/icons/256x256/apps/org.gnumeric.gnumeric.png",
+      "category": "Office",
+      "type": "apt",
+      "package": "gnumeric",
+      "desktop_id": "org.gnumeric.gnumeric.desktop",
+      "version": "1.12.57"
     }
   ]
 }
