@@ -16,6 +16,7 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 download = "--download" in sys.argv
 path = args[0] if args else "catalog.json"
 problems = []
+CATEGORIES = ['Development', 'Graphics', 'Internet', 'Office', 'Audio & Video', 'Games', 'Education', 'Science', 'Utilities', 'System', 'Other']
 
 with open(path) as f:
     cat = json.load(f)
@@ -35,6 +36,8 @@ for i, app in enumerate(cat["apps"]):
     if app.get("package") in pkgs:
         bad("duplicate package")
     ids.add(app.get("id")); pkgs.add(app.get("package"))
+    if app.get("category") not in CATEGORIES:
+        bad(f"category must be one of: {', '.join(CATEGORIES)}")
     for key in ("icon", "homepage"):
         if app.get(key) and not app[key].startswith("https://"):
             bad(f"'{key}' must be https://")

@@ -46,6 +46,9 @@ To use a different URL, put it in `~/.config/goodos-appcenter/config.json`:
   - The `.deb`'s own `Package` field must equal `package`.
 - **Versions:** App Center compares `version` with the installed version to offer
   updates, so bump it with each release.
+- **`category`:** one of Development, Graphics, Internet, Office, Audio & Video,
+  Games, Education, Science, Utilities, System, Other. App Center's Explore tab
+  has a button for each category that has apps.
 - **`desktop_id`:** lets the details page offer **Open**.
 - **URLs:** they must be `https://`.
 
