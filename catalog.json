@@ -481,6 +481,29 @@
       "package": "gimp",
       "desktop_id": "gimp.desktop",
       "version": "3.2.6"
+    },
+    {
+      "id": "popsicle",
+      "name": "Popsicle",
+      "summary": "Write ISO images to USB drives",
+      "description": "Flash a disk image, such as an Ubuntu installer ISO, to one or more USB drives at the same time, and check that each copy was written correctly. Built by System76 for Pop!_OS; downloaded from System76's package repository.",
+      "developer": "System76",
+      "homepage": "https://github.com/pop-os/popsicle",
+      "icon": "https://raw.githubusercontent.com/pop-os/popsicle/master/resources/icons/hicolor/512x512/apps/com.system76.Popsicle.png",
+      "category": "Utilities",
+      "package": "popsicle-ui",
+      "desktop_id": "com.system76.Popsicle.desktop",
+      "version": "1.12.0~1795553202~26.04~a0da0d5",
+      "downloads": {
+        "amd64": {
+          "url": "https://apt.pop-os.org/release/pool/resolute/popsicle/a0da0d59937068a4e10e97c0745527c4db5bb406/popsicle-ui_1.12.0~1795553202~26.04~a0da0d5_amd64.deb",
+          "sha256": "3736b16548eb43314319b36be78adf3a9b1b5aa5c5d09ef74309bdb1ce68d4f5"
+        },
+        "arm64": {
+          "url": "https://apt.pop-os.org/release/pool/resolute/popsicle/a0da0d59937068a4e10e97c0745527c4db5bb406/popsicle-ui_1.12.0~1795553202~26.04~a0da0d5_arm64.deb",
+          "sha256": "75e08814cc8efe784ddad3265cad27ae2a1aaa5a5f935c95a7f25be0a54eca24"
+        }
+      }
     }
   ]
 }
