@@ -47,7 +47,7 @@ To use a different URL, put it in `~/.config/goodos-appcenter/config.json`:
 - **Versions:** App Center compares `version` with the installed version to offer
   updates, so bump it with each release.
 - **`category`:** one of Development, Graphics, Internet, Office, Audio & Video,
-  Games, Education, Science, Utilities, System, Agents, Other. App Center's Explore tab
+  Games, Education, Utilities, System, Agents, Other. App Center's Explore tab
   has a button for each category that has apps.
 - **Per-architecture versions:** a download can carry its own `"version"`. Use it
   when builds differ by architecture; it overrides the app's `version` on that
