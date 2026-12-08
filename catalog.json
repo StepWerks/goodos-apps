@@ -959,6 +959,20 @@
       "package": "tuxpaint",
       "desktop_id": "tuxpaint.desktop",
       "version": "0.9.35"
+    },
+    {
+      "id": "assaultcube",
+      "name": "AssaultCube",
+      "summary": "Fast, realistic team shooter",
+      "description": "A free multiplayer first-person shooter built on the Cube engine, with realistic weapons, quick matches, team modes and bots for offline play. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "Rabid Viper Productions",
+      "homepage": "https://assault.cubers.net/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/assaultcube.svg",
+      "category": "Games",
+      "type": "apt",
+      "package": "assaultcube",
+      "desktop_id": "assaultcube.desktop",
+      "version": "1.3.0.2"
     }
   ]
 }
