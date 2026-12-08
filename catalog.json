@@ -305,26 +305,25 @@
       }
     },
     {
-      "id": "vscode",
-      "name": "Visual Studio Code",
-      "summary": "Microsoft's code editor",
-      "description": "A lightweight but powerful source code editor with built-in Git, debugging and a huge extension marketplace. Installing it also adds Microsoft's apt repository, so it keeps itself updated with system updates.",
-      "developer": "Microsoft",
-      "homepage": "https://code.visualstudio.com/",
-      "icon": "https://raw.githubusercontent.com/microsoft/vscode/main/resources/linux/code.png",
+      "id": "vscodium",
+      "name": "VSCodium",
+      "summary": "VS Code without Microsoft's telemetry",
+      "description": "A community build of Visual Studio Code's open-source code with Microsoft's branding and telemetry removed: the same editor, with built-in Git, debugging and extensions from the Open VSX registry.",
+      "developer": "The VSCodium Community",
+      "homepage": "https://vscodium.com/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/vscodium.svg",
       "category": "Development",
-      "package": "code",
-      "desktop_id": "code.desktop",
-      "version": "1.149.0-1796167719",
+      "package": "codium",
+      "desktop_id": "com.visualstudio.CodeOSS.desktop",
+      "version": "1.143.17232",
       "downloads": {
         "amd64": {
-          "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/fd90a6deb021003d28f232fd2199a70348aa3d28/code_1.149.0-1796167719_amd64.deb",
-          "sha256": "8a0c1d93050d34d35efee5814ac69b55f14ff175f5f05ebfde448850b0f3ad72"
+          "url": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/codium_1.143.17232_amd64.deb",
+          "sha256": "988330df203f4d2dbfb9ee0052a0356a27af7c0a2a7ff606424c531ae4a7b538"
         },
         "arm64": {
-          "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/fd90a6deb021003d28f232fd2199a70348aa3d28/code_1.149.0-1796167586_arm64.deb",
-          "sha256": "f17218b7b90e88deabddf283e3969cc26c7d43e75a6e2bfb711adbc88e643e99",
-          "version": "1.149.0-1796167586"
+          "url": "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/codium_1.143.17232_arm64.deb",
+          "sha256": "7b0c60ea1592287d44669a63ac09092790f05bbd119e3bccc3f94d7722dcef79"
         }
       }
     },
