@@ -47,7 +47,7 @@ To use a different URL, put it in `~/.config/goodos-appcenter/config.json`:
 - **Versions:** App Center compares `version` with the installed version to offer
   updates, so bump it with each release.
 - **`category`:** one of Development, Graphics, Internet, Office, Audio & Video,
-  Games, Education, Utilities, System, Agents, MenuBar Apps, Other. App Center's Explore tab
+  Games, Education, Utilities, System, Agents, TopBar Apps, Other. App Center's Explore tab
   has a button for each category that has apps.
 - **Per-architecture versions:** a download can carry its own `"version"`. Use it
   when builds differ by architecture; it overrides the app's `version` on that
@@ -107,7 +107,7 @@ GitHub Actions runs the full check on every push and pull request.
 
 ## GNOME Shell extensions (`"type": "extension"`)
 
-For top-bar ("MenuBar") apps such as Claude Meter:
+For top-bar apps such as Claude Meter:
 
 - **`package`:** the extension's UUID (e.g. `claude-meter@cbruno`). App Center
   checks the zip's `metadata.json` carries the same UUID.
@@ -116,4 +116,6 @@ For top-bar ("MenuBar") apps such as Claude Meter:
   and writes its `url`, `sha256` and `version` (from `version-name` in
   `metadata.json`) into the catalog entry. Bump `version-name` with each change.
 - **Installing:** App Center installs it for the user with `gnome-extensions`
-  (no password) and adds it to GNOME's enabled list. It loads at the next login.
+  (no password) and adds it to GNOME's enabled list. GoodOS loads it right away;
+  without GoodOS it loads at the next login. Updating an already-loaded extension
+  still needs a logout (GNOME Shell caches its code).

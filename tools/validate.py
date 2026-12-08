@@ -19,7 +19,7 @@ download_all = "--download-all" in sys.argv
 download = download_all or "--download" in sys.argv
 path = args[0] if args else "catalog.json"
 problems = []
-CATEGORIES = ['Development', 'Graphics', 'Internet', 'Office', 'Audio & Video', 'Games', 'Education', 'Utilities', 'System', 'Agents', 'MenuBar Apps', 'Other']
+CATEGORIES = ['Development', 'Graphics', 'Internet', 'Office', 'Audio & Video', 'Games', 'Education', 'Utilities', 'System', 'Agents', 'TopBar Apps', 'Other']
 
 with open(path) as f:
     cat = json.load(f)
