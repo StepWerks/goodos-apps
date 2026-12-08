@@ -987,6 +987,25 @@
       "package": "vlc",
       "desktop_id": "vlc.desktop",
       "version": "3.0.24"
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "summary": "Sync your files to the cloud",
+      "description": "Keeps a Dropbox folder in your home in sync with your Dropbox account, with Files integration for sharing and sync status. Dropbox's official app; installing it also adds Dropbox's apt repository, and on first run it downloads Dropbox's sync service. Available for 64-bit Intel/AMD PCs only.",
+      "developer": "Dropbox, Inc.",
+      "homepage": "https://www.dropbox.com/install-linux",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/dropbox.svg",
+      "category": "Internet",
+      "package": "dropbox",
+      "desktop_id": "dropbox.desktop",
+      "version": "2026.09.28",
+      "downloads": {
+        "amd64": {
+          "url": "https://linux.dropbox.com/packages/ubuntu/dropbox_2026.09.28_amd64.deb",
+          "sha256": "e9d16490e9a346a09fa7c3f9afddc2ab8c18266576d99ce72673c75122fb3ca1"
+        }
+      }
     }
   ]
 }
