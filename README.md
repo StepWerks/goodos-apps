@@ -73,6 +73,10 @@ Set `"type"` on an entry. It defaults to `deb`.
   name, and `"classic": true` installs it with `--classic`. It has no `downloads`,
   `version` is informational, and snapd keeps it updated. `desktop_id` is usually
   `<snap>_<app>.desktop`.
+- **`flatpak`:** an app from Flathub, installed system-wide. `package` is the
+  Flathub app ID, such as `com.spotify.Client`, and `desktop_id` is
+  `<app ID>.desktop`. It has no `downloads` and `version` is informational;
+  updates come with `flatpak update`.
 - **`binary`:** a program that installs itself for the user, such as Claude Code.
   App Center downloads it, checks its `sha256`, and runs it with `install_args`
   from the download folder, as the user and without root.

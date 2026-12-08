@@ -1006,6 +1006,137 @@
           "sha256": "e9d16490e9a346a09fa7c3f9afddc2ab8c18266576d99ce72673c75122fb3ca1"
         }
       }
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "summary": "Music and podcasts",
+      "description": "Stream millions of songs and podcasts, make playlists and play on other devices with Spotify Connect. Free with ads, or with a Premium account. Installed from Flathub.",
+      "developer": "Spotify",
+      "homepage": "https://www.spotify.com/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/spotify-client.svg",
+      "category": "Audio & Video",
+      "type": "flatpak",
+      "package": "com.spotify.Client",
+      "desktop_id": "com.spotify.Client.desktop",
+      "version": "1.2.95"
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "summary": "A fast, collaborative code editor",
+      "description": "A high-performance code editor written in Rust, with built-in AI assistance, real-time collaboration, Git integration and support for many languages. Installed from Flathub.",
+      "developer": "Zed Industries",
+      "homepage": "https://zed.dev/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/zed.svg",
+      "category": "Development",
+      "type": "flatpak",
+      "package": "dev.zed.Zed",
+      "desktop_id": "dev.zed.Zed.desktop",
+      "version": "1.31.0"
+    },
+    {
+      "id": "boxes",
+      "name": "Boxes",
+      "summary": "Run virtual machines",
+      "description": "GNOME's simple way to try other operating systems: download or pick an ISO and Boxes sets up a virtual machine for it, or connect to remote desktops. Installed from Flathub.",
+      "developer": "The GNOME Project",
+      "homepage": "https://apps.gnome.org/Boxes/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/gnome-boxes.svg",
+      "category": "System",
+      "type": "flatpak",
+      "package": "org.gnome.Boxes",
+      "desktop_id": "org.gnome.Boxes.desktop",
+      "version": "50.0"
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "summary": "Microsoft's web browser",
+      "description": "Microsoft's Chromium-based browser, with sync for your Microsoft account, vertical tabs, Copilot and support for Chrome extensions. Microsoft's official app; installing it also adds Microsoft's apt repository so it stays up to date. Available for 64-bit Intel/AMD PCs only.",
+      "developer": "Microsoft",
+      "homepage": "https://www.microsoft.com/edge",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/microsoft-edge.svg",
+      "category": "Internet",
+      "package": "microsoft-edge-stable",
+      "desktop_id": "microsoft-edge.desktop",
+      "version": "158.0.4370.61-1",
+      "downloads": {
+        "amd64": {
+          "url": "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_158.0.4370.61-1_amd64.deb",
+          "sha256": "2b4e9c76fbf4031d98141193912763a3df9d7f5aa82fe8c1a10f3f58e1968edf"
+        }
+      }
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "summary": "3D modeling, animation and rendering",
+      "description": "The free, professional 3D suite: modeling, sculpting, animation, simulation, rendering, compositing and video editing. Installed from Flathub.",
+      "developer": "The Blender Foundation",
+      "homepage": "https://www.blender.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/blender.svg",
+      "category": "Graphics",
+      "type": "flatpak",
+      "package": "org.blender.Blender",
+      "desktop_id": "org.blender.Blender.desktop",
+      "version": "5.3"
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "summary": "Convert video to other formats",
+      "description": "Convert video from nearly any format into modern, widely supported ones, with presets for phones, tablets, the web and more. Installed from Flathub.",
+      "developer": "The HandBrake Team",
+      "homepage": "https://handbrake.fr/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/hb-icon.svg",
+      "category": "Audio & Video",
+      "type": "flatpak",
+      "package": "fr.handbrake.ghb",
+      "desktop_id": "fr.handbrake.ghb.desktop",
+      "version": "1.11.2"
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "summary": "Vector graphics editor",
+      "description": "Draw and edit vector graphics such as illustrations, logos, diagrams and icons, using the SVG standard. Installed from Flathub.",
+      "developer": "The Inkscape Project",
+      "homepage": "https://inkscape.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/inkscape.svg",
+      "category": "Graphics",
+      "type": "flatpak",
+      "package": "org.inkscape.Inkscape",
+      "desktop_id": "org.inkscape.Inkscape.desktop",
+      "version": "1.4.4"
+    },
+    {
+      "id": "maps",
+      "name": "Maps",
+      "summary": "Find places around the world",
+      "description": "GNOME's map app: search for places, get directions by car, bike, foot or public transport, and see where you are. Installed from Flathub.",
+      "developer": "The GNOME Project",
+      "homepage": "https://apps.gnome.org/Maps/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/maps.svg",
+      "category": "Utilities",
+      "type": "flatpak",
+      "package": "org.gnome.Maps",
+      "desktop_id": "org.gnome.Maps.desktop",
+      "version": "51.3"
+    },
+    {
+      "id": "dbeaver",
+      "name": "DBeaver Community",
+      "summary": "Universal database tool",
+      "description": "A free database client and SQL editor for MySQL, PostgreSQL, SQLite, Oracle, SQL Server and many more, with data browsing, ER diagrams and import/export. Installed from Flathub.",
+      "developer": "DBeaver Corp",
+      "homepage": "https://dbeaver.io/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/dbeaver.svg",
+      "category": "Development",
+      "type": "flatpak",
+      "package": "io.dbeaver.DBeaverCommunity",
+      "desktop_id": "io.dbeaver.DBeaverCommunity.desktop",
+      "version": "26.2.5"
     }
   ]
 }

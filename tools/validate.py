@@ -32,10 +32,10 @@ for i, app in enumerate(cat["apps"]):
     def bad(msg):
         problems.append(f"{where}: {msg}")
     kind = app.get("type", "deb")
-    if kind not in ("deb", "tarball", "apt", "snap", "binary"):
-        bad(f"type must be deb, tarball, apt, snap or binary, not {kind!r}")
+    if kind not in ("deb", "tarball", "apt", "snap", "flatpak", "binary"):
+        bad(f"type must be deb, tarball, apt, snap, flatpak or binary, not {kind!r}")
     required = ("id", "name", "summary", "package", "version")
-    if kind not in ("apt", "snap"):
+    if kind not in ("apt", "snap", "flatpak"):
         required += ("downloads",)
     elif app.get("downloads"):
         bad(f"{kind} apps have no downloads")
