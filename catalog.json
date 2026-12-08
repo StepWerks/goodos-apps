@@ -561,7 +561,7 @@
       "description": "Channels, direct messages, huddles and file sharing for your team, with integrations for thousands of other tools. Slack's official app; installing it also adds Slack's apt repository so it stays up to date. Available for 64-bit Intel/AMD PCs only.",
       "developer": "Slack Technologies",
       "homepage": "https://slack.com/",
-      "icon": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/slack.svg",
       "category": "Internet",
       "package": "slack-desktop",
       "desktop_id": "slack.desktop",
@@ -595,6 +595,34 @@
           "sha256": "0d2844e4ad28fd1cc8ca0977cf469ca0d89c5b3493a0774d093cf37e142ce15b"
         }
       }
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "summary": "Email, calendar and contacts",
+      "description": "Mozilla's free email app: manage several accounts in one place, with a calendar, address book, chat, encryption and add-ons. Installed as Canonical's official Thunderbird snap, as Ubuntu itself does, and it keeps itself updated.",
+      "developer": "MZLA Technologies (Mozilla)",
+      "homepage": "https://www.thunderbird.net/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/thunderbird.svg",
+      "category": "Internet",
+      "type": "snap",
+      "package": "thunderbird",
+      "desktop_id": "thunderbird_thunderbird.desktop",
+      "version": "stable"
+    },
+    {
+      "id": "evolution",
+      "name": "Evolution",
+      "summary": "Email, calendar, contacts and tasks",
+      "description": "GNOME's groupware suite: email, calendars, address books, tasks and memos, with support for Microsoft Exchange and Google accounts. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "The GNOME Project",
+      "homepage": "https://gitlab.gnome.org/GNOME/evolution/-/wikis/home",
+      "icon": "https://raw.githubusercontent.com/GNOME/evolution/master/data/icons/hicolor_apps_scalable_evolution.svg",
+      "category": "Internet",
+      "type": "apt",
+      "package": "evolution",
+      "desktop_id": "org.gnome.Evolution.desktop",
+      "version": "3.56.2"
     }
   ]
 }
