@@ -518,6 +518,41 @@
       "package": "gnumeric",
       "desktop_id": "org.gnumeric.gnumeric.desktop",
       "version": "1.12.57"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "summary": "Anthropic's AI coding agent for the terminal",
+      "description": "Claude Code reads your codebase, edits files, runs commands and handles git workflows from your terminal, guided by plain-language requests. Type claude in a terminal to start; it needs a Claude account. Installed for your user only (no password needed) using Anthropic's official build, and it keeps itself updated.",
+      "developer": "Anthropic",
+      "homepage": "https://code.claude.com/",
+      "icon": "https://claude.ai/images/claude_app_icon.png",
+      "category": "Agents",
+      "type": "binary",
+      "package": "claude-code",
+      "version": "2.1.339",
+      "install_args": [
+        "install"
+      ],
+      "version_command": [
+        "~/.local/bin/claude",
+        "--version"
+      ],
+      "remove_paths": [
+        "~/.local/bin/claude",
+        "~/.local/share/claude"
+      ],
+      "self_updating": true,
+      "downloads": {
+        "amd64": {
+          "url": "https://downloads.claude.ai/claude-code-releases/2.1.339/linux-x64/claude",
+          "sha256": "d75a18d2410ad9e4975803acf90135def745fa25a676baf84387265e82254bfe"
+        },
+        "arm64": {
+          "url": "https://downloads.claude.ai/claude-code-releases/2.1.339/linux-arm64/claude",
+          "sha256": "6816b863877869ff48bb0cbe13f6a818696778306bebf698cd8d36e6cdabc903"
+        }
+      }
     }
   ]
 }

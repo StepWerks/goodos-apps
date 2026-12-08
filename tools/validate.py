@@ -19,7 +19,7 @@ download_all = "--download-all" in sys.argv
 download = download_all or "--download" in sys.argv
 path = args[0] if args else "catalog.json"
 problems = []
-CATEGORIES = ['Development', 'Graphics', 'Internet', 'Office', 'Audio & Video', 'Games', 'Education', 'Science', 'Utilities', 'System', 'Other']
+CATEGORIES = ['Development', 'Graphics', 'Internet', 'Office', 'Audio & Video', 'Games', 'Education', 'Science', 'Utilities', 'System', 'Agents', 'Other']
 
 with open(path) as f:
     cat = json.load(f)
@@ -32,13 +32,19 @@ for i, app in enumerate(cat["apps"]):
     def bad(msg):
         problems.append(f"{where}: {msg}")
     kind = app.get("type", "deb")
-    if kind not in ("deb", "tarball", "apt", "snap"):
-        bad(f"type must be deb, tarball, apt or snap, not {kind!r}")
+    if kind not in ("deb", "tarball", "apt", "snap", "binary"):
+        bad(f"type must be deb, tarball, apt, snap or binary, not {kind!r}")
     required = ("id", "name", "summary", "package", "version")
     if kind not in ("apt", "snap"):
         required += ("downloads",)
     elif app.get("downloads"):
         bad(f"{kind} apps have no downloads")
+    if kind == "binary":
+        if not app.get("version_command"):
+            bad("binary apps need 'version_command'")
+        for p in app.get("remove_paths", []):
+            if not p.startswith("~/") or "/../" in p or p.endswith("/..") or p.rstrip("/") == "~":
+                bad(f"remove_paths must be inside the home folder ('~/...'): {p!r}")
     for key in required:
         if not app.get(key):
             bad(f"missing '{key}'")

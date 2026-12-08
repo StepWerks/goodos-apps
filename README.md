@@ -47,7 +47,7 @@ To use a different URL, put it in `~/.config/goodos-appcenter/config.json`:
 - **Versions:** App Center compares `version` with the installed version to offer
   updates, so bump it with each release.
 - **`category`:** one of Development, Graphics, Internet, Office, Audio & Video,
-  Games, Education, Science, Utilities, System, Other. App Center's Explore tab
+  Games, Education, Science, Utilities, System, Agents, Other. App Center's Explore tab
   has a button for each category that has apps.
 - **Per-architecture versions:** a download can carry its own `"version"`. Use it
   when builds differ by architecture; it overrides the app's `version` on that
@@ -73,6 +73,15 @@ Set `"type"` on an entry. It defaults to `deb`.
   name, and `"classic": true` installs it with `--classic`. It has no `downloads`,
   `version` is informational, and snapd keeps it updated. `desktop_id` is usually
   `<snap>_<app>.desktop`.
+- **`binary`:** a program that installs itself for the user, such as Claude Code.
+  App Center downloads it, checks its `sha256`, and runs it with `install_args`
+  from the download folder, as the user and without root.
+  - `version_command` prints the installed version; App Center uses the first
+    version-looking word.
+  - `remove_paths` are deleted on removal. They must be `~/...`, inside the home
+    folder.
+  - `"self_updating": true` means App Center never offers updates, because the
+    program updates itself.
 
 ## Adding a release
 
