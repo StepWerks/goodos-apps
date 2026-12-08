@@ -1203,6 +1203,48 @@
       "version": "5.17"
     },
     {
+      "id": "onlyoffice",
+      "name": "ONLYOFFICE",
+      "summary": "Documents, spreadsheets and presentations",
+      "description": "An office suite with documents, spreadsheets, presentations and PDF forms in one tabbed window. Known for close compatibility with Microsoft Word, Excel and PowerPoint files. Installed from Flathub.",
+      "developer": "Ascensio System SIA",
+      "homepage": "https://www.onlyoffice.com/desktop.aspx",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/onlyoffice-desktopeditors.svg",
+      "category": "Office",
+      "type": "flatpak",
+      "package": "org.onlyoffice.desktopeditors",
+      "desktop_id": "org.onlyoffice.desktopeditors.desktop",
+      "version": "stable"
+    },
+    {
+      "id": "abiword",
+      "name": "AbiWord",
+      "summary": "A light, fast word processor",
+      "description": "A word processor that starts in an instant and stays out of the way. Opens Microsoft Word and OpenDocument files. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "The AbiWord Team",
+      "homepage": "https://gitlab.gnome.org/World/AbiWord",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/abiword.svg",
+      "category": "Office",
+      "type": "apt",
+      "package": "abiword",
+      "desktop_id": "abiword.desktop",
+      "version": "3.0.8"
+    },
+    {
+      "id": "apostrophe",
+      "name": "Apostrophe",
+      "summary": "Distraction-free Markdown writing",
+      "description": "Write in Markdown in a clean, focused editor with live preview, spell checking, and export to PDF, Word, HTML and more. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "Manuel Genovés",
+      "homepage": "https://apps.gnome.org/Apostrophe/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/org.gnome.gitlab.somas.Apostrophe.svg",
+      "category": "Office",
+      "type": "apt",
+      "package": "apostrophe",
+      "desktop_id": "org.gnome.gitlab.somas.Apostrophe.desktop",
+      "version": "3.4"
+    },
+    {
       "id": "geekbench6",
       "name": "Geekbench 6",
       "summary": "Cross-platform system benchmark",
