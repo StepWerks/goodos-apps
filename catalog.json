@@ -973,6 +973,20 @@
       "package": "assaultcube",
       "desktop_id": "assaultcube.desktop",
       "version": "1.3.0.2"
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "summary": "Play almost any video or audio file",
+      "description": "VideoLAN's media player plays nearly every video and audio format, plus DVDs, network streams and podcasts, without extra codecs. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "VideoLAN",
+      "homepage": "https://www.videolan.org/vlc/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/vlc.svg",
+      "category": "Audio & Video",
+      "type": "apt",
+      "package": "vlc",
+      "desktop_id": "vlc.desktop",
+      "version": "3.0.24"
     }
   ]
 }
