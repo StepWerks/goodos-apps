@@ -553,6 +553,48 @@
           "sha256": "6816b863877869ff48bb0cbe13f6a818696778306bebf698cd8d36e6cdabc903"
         }
       }
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "summary": "Team chat and collaboration",
+      "description": "Channels, direct messages, huddles and file sharing for your team, with integrations for thousands of other tools. Slack's official app; installing it also adds Slack's apt repository so it stays up to date. Available for 64-bit Intel/AMD PCs only.",
+      "developer": "Slack Technologies",
+      "homepage": "https://slack.com/",
+      "icon": "https://a.slack-edge.com/80588/marketing/img/meta/slack_hash_256.png",
+      "category": "Internet",
+      "package": "slack-desktop",
+      "desktop_id": "slack.desktop",
+      "version": "4.53.292",
+      "downloads": {
+        "amd64": {
+          "url": "https://downloads.slack-edge.com/desktop-releases/linux/x64/4.53.292/slack-desktop-4.53.292-amd64.deb",
+          "sha256": "c6316a7d15ebc17527a287f88aa27bed89869b15f32c5abe610475c134c910fd"
+        }
+      }
+    },
+    {
+      "id": "teams",
+      "name": "Teams for Linux",
+      "summary": "Microsoft Teams chat, calls and meetings",
+      "description": "Join Microsoft Teams chats, calls and meetings from a desktop app. Microsoft no longer makes a Teams app for Linux; this is a widely used community-built app that wraps the Teams web app, with notifications, tray icon and screen sharing. Not made or supported by Microsoft.",
+      "developer": "Ismael Martinez (community)",
+      "homepage": "https://github.com/IsmaelMartinez/teams-for-linux",
+      "icon": "https://raw.githubusercontent.com/IsmaelMartinez/teams-for-linux/main/build/icons/512x512.png",
+      "category": "Internet",
+      "package": "teams-for-linux",
+      "desktop_id": "teams-for-linux.desktop",
+      "version": "2.33.1",
+      "downloads": {
+        "amd64": {
+          "url": "https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v2.33.1/teams-for-linux_2.33.1_amd64.deb",
+          "sha256": "a3d4966fad27bc9c798a4b23d5f1bc1eb84e8a57c80e4042abf5d57e01dcb2f2"
+        },
+        "arm64": {
+          "url": "https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v2.33.1/teams-for-linux_2.33.1_arm64.deb",
+          "sha256": "0d2844e4ad28fd1cc8ca0977cf469ca0d89c5b3493a0774d093cf37e142ce15b"
+        }
+      }
     }
   ]
 }
