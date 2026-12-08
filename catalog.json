@@ -1272,6 +1272,20 @@
       "package": "org.gnucash.GnuCash",
       "desktop_id": "org.gnucash.GnuCash.desktop",
       "version": "5.17"
+    },
+    {
+      "id": "geekbench6",
+      "name": "Geekbench 6",
+      "summary": "Cross-platform system benchmark",
+      "description": "Measure your computer's CPU and GPU performance with real-world tests, and compare your scores with other devices on the Geekbench Browser. Free for personal use. Installed from Flathub.",
+      "developer": "Primate Labs",
+      "homepage": "https://www.geekbench.com/",
+      "icon": "https://dl.flathub.org/media/com/geekbench/Geekbench6/43faf0b04eeaff7ecbf53bf52e5de9cf/icons/128x128/com.geekbench.Geekbench6.png",
+      "category": "Utilities",
+      "type": "flatpak",
+      "package": "com.geekbench.Geekbench6",
+      "desktop_id": "com.geekbench.Geekbench6.desktop",
+      "version": "6.7.1"
     }
   ]
 }
