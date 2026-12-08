@@ -328,6 +328,20 @@
       }
     },
     {
+      "id": "gnome-builder",
+      "name": "GNOME Builder",
+      "summary": "An IDE for writing GNOME apps",
+      "description": "GNOME's integrated development environment for C, Rust, Python, Vala and more, with Flatpak-based builds, a debugger, a profiler, Git integration and a GTK interface designer. The successor to Anjuta. Installed from Flathub.",
+      "developer": "The GNOME Project",
+      "homepage": "https://apps.gnome.org/Builder/",
+      "icon": "https://raw.githubusercontent.com/GNOME/gnome-builder/main/data/icons/hicolor/scalable/apps/org.gnome.Builder.svg",
+      "category": "Development",
+      "type": "flatpak",
+      "package": "org.gnome.Builder",
+      "desktop_id": "org.gnome.Builder.desktop",
+      "version": "50.0"
+    },
+    {
       "id": "libreoffice",
       "name": "LibreOffice",
       "summary": "Office suite: documents, spreadsheets, presentations",
