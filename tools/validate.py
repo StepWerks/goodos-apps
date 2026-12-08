@@ -58,6 +58,17 @@ for i, app in enumerate(cat["apps"]):
     for key in ("icon", "homepage"):
         if app.get(key) and not app[key].startswith("https://"):
             bad(f"'{key}' must be https://")
+    # The icon must really be an image (a symlink in a GitHub repo serves as
+    # a few bytes of text naming its target).
+    if download and app.get("icon", "").startswith("https://"):
+        try:
+            head = urllib.request.urlopen(urllib.request.Request(
+                app["icon"], headers={"User-Agent": "GoodOS-AppCenter/1.0"}), timeout=60).read(512)
+            if not (head.lstrip().startswith(b"<") or head.startswith(b"\x89PNG")
+                    or head.startswith(b"\xff\xd8") or head.startswith(b"\x00\x00\x01\x00")):
+                bad(f"icon isn't an image: {head[:40]!r}")
+        except OSError as e:
+            bad(f"icon download failed: {e}")
     for arch, dl in (app.get("downloads") or {}).items():
         url, sha = dl.get("url", ""), dl.get("sha256", "")
         if not url.startswith("https://"):
