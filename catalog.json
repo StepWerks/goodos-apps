@@ -1189,20 +1189,6 @@
       "version": "1.9.0"
     },
     {
-      "id": "gnucash",
-      "name": "GnuCash",
-      "summary": "Personal and small-business accounting",
-      "description": "Track bank accounts, stocks, income and expenses with double-entry accounting, plus reports, budgets, invoicing and payroll for small businesses. Installed from Flathub.",
-      "developer": "The GnuCash Project",
-      "homepage": "https://www.gnucash.org/",
-      "icon": "https://dl.flathub.org/media/org/gnucash/GnuCash/1a86a3cf1fcb0f8d45f915a88fa02491/icons/128x128/org.gnucash.GnuCash.png",
-      "category": "Office",
-      "type": "flatpak",
-      "package": "org.gnucash.GnuCash",
-      "desktop_id": "org.gnucash.GnuCash.desktop",
-      "version": "5.17"
-    },
-    {
       "id": "onlyoffice",
       "name": "ONLYOFFICE",
       "summary": "Documents, spreadsheets and presentations",
