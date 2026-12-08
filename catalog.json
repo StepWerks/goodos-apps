@@ -1286,6 +1286,20 @@
       "package": "com.geekbench.Geekbench6",
       "desktop_id": "com.geekbench.Geekbench6.desktop",
       "version": "6.7.1"
+    },
+    {
+      "id": "chromium-bsu",
+      "name": "Chromium B.S.U.",
+      "summary": "Fast-paced arcade space shooter",
+      "description": "A top-scrolling arcade shooter: pilot the cargo ship Chromium B.S.U. through waves of enemies, grabbing power-ups along the way. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "Mark B. Allan",
+      "homepage": "https://chromium-bsu.sourceforge.io/",
+      "icon": "https://dl.flathub.org/media/net/sourceforge/chromium-bsu/f554d2e8b4f5f0ad63e032b65557533f/icons/128x128/net.sourceforge.chromium-bsu.png",
+      "category": "Games",
+      "type": "apt",
+      "package": "chromium-bsu",
+      "desktop_id": "chromium-bsu.desktop",
+      "version": "0.9.16.1"
     }
   ]
 }
