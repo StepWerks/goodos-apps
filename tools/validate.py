@@ -19,7 +19,7 @@ download_all = "--download-all" in sys.argv
 download = download_all or "--download" in sys.argv
 path = args[0] if args else "catalog.json"
 problems = []
-CATEGORIES = ['Development', 'Graphics', 'Internet', 'Office', 'Audio & Video', 'Games', 'Education', 'Utilities', 'System', 'Agents', 'Other']
+CATEGORIES = ['Development', 'Graphics', 'Internet', 'Office', 'Audio & Video', 'Games', 'Education', 'Utilities', 'System', 'Agents', 'MenuBar Apps', 'Other']
 
 with open(path) as f:
     cat = json.load(f)
@@ -32,8 +32,8 @@ for i, app in enumerate(cat["apps"]):
     def bad(msg):
         problems.append(f"{where}: {msg}")
     kind = app.get("type", "deb")
-    if kind not in ("deb", "tarball", "apt", "snap", "flatpak", "binary"):
-        bad(f"type must be deb, tarball, apt, snap, flatpak or binary, not {kind!r}")
+    if kind not in ("deb", "tarball", "apt", "snap", "flatpak", "binary", "extension"):
+        bad(f"type must be deb, tarball, apt, snap, flatpak, binary or extension, not {kind!r}")
     required = ("id", "name", "summary", "package", "version")
     if kind not in ("apt", "snap", "flatpak"):
         required += ("downloads",)

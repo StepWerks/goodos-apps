@@ -1,0 +1,61 @@
+.cm-panel {
+  spacing: 3px;
+  padding: 0 4px;
+}
+.cm-mini-track {
+  width: 30px;
+  height: 5px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+.cm-mini-fill {
+  height: 5px;
+  border-radius: 3px;
+}
+.cm-pct {
+  font-size: 0.9em;
+  padding-left: 4px;
+}
+.cm-err {
+  color: #e85a5a;
+  font-weight: bold;
+  padding-left: 3px;
+}
+
+.cm-section {
+  spacing: 6px;
+  min-width: 280px;
+  padding: 4px 0;
+}
+.cm-title {
+  font-weight: bold;
+}
+.cm-value {
+  font-weight: bold;
+}
+.cm-sub {
+  font-size: 0.95em;
+  color: rgba(255, 255, 255, 0.6);
+}
+.cm-track {
+  height: 8px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+.cm-fill {
+  height: 8px;
+  border-radius: 4px;
+}
+.cm-error {
+  color: #e85a5a;
+}
+
+.cm-ok {
+  background-color: -st-accent-color;
+}
+.cm-warn {
+  background-color: #ffcd6b;
+}
+.cm-crit {
+  background-color: #ff8080;
+}

@@ -1189,6 +1189,20 @@
       "version": "1.9.0"
     },
     {
+      "id": "gnucash",
+      "name": "GnuCash",
+      "summary": "Personal and small-business accounting",
+      "description": "Track bank accounts, stocks, income and expenses with double-entry accounting, plus reports, budgets, invoicing and payroll for small businesses. Installed from Flathub.",
+      "developer": "The GnuCash Project",
+      "homepage": "https://www.gnucash.org/",
+      "icon": "https://dl.flathub.org/media/org/gnucash/GnuCash/1a86a3cf1fcb0f8d45f915a88fa02491/icons/128x128/org.gnucash.GnuCash.png",
+      "category": "Office",
+      "type": "flatpak",
+      "package": "org.gnucash.GnuCash",
+      "desktop_id": "org.gnucash.GnuCash.desktop",
+      "version": "5.17"
+    },
+    {
       "id": "onlyoffice",
       "name": "ONLYOFFICE",
       "summary": "Documents, spreadsheets and presentations",
@@ -1285,6 +1299,25 @@
       "package": "org.musescore.MuseScore",
       "desktop_id": "org.musescore.MuseScore.desktop",
       "version": "4.7.5"
+    },
+    {
+      "id": "claude-meter",
+      "name": "Claude Meter",
+      "summary": "Claude Code usage in the top bar",
+      "description": "Shows your Claude Code session and weekly usage in the top bar, so you can see how much is left at a glance. A GNOME Shell extension, installed just for you; it appears after you log out and back in.",
+      "developer": "StepWerks",
+      "homepage": "https://github.com/StepWerks/goodos-apps/tree/main/extensions/claude-meter",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/org.gnome.Usage.svg",
+      "category": "MenuBar Apps",
+      "type": "extension",
+      "package": "claude-meter@cbruno",
+      "version": "1.0",
+      "downloads": {
+        "all": {
+          "url": "https://raw.githubusercontent.com/StepWerks/goodos-apps/main/downloads/claude-meter@cbruno.shell-extension.zip",
+          "sha256": "36657bee779db4cf6c17f60cdbc8c29436a10712f066b35165b89de1c87d9e18"
+        }
+      }
     }
   ]
 }

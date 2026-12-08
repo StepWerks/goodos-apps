@@ -1,0 +1,335 @@
+// Claude Meter — GNOME Shell extension showing Claude Code usage.
+import GLib from "gi://GLib";
+import Gio from "gi://Gio";
+import Soup from "gi://Soup?version=3.0";
+import St from "gi://St";
+import Clutter from "gi://Clutter";
+import GObject from "gi://GObject";
+
+import { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
+import * as Main from "resource:///org/gnome/shell/ui/main.js";
+import * as PanelMenu from "resource:///org/gnome/shell/ui/panelMenu.js";
+import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
+
+const STARTUP_GRACE_SECONDS = 60;
+const USAGE_URL = "https://api.anthropic.com/api/oauth/usage";
+const USAGE_PAGE = "https://claude.ai/settings/usage";
+const REFRESH_SECONDS = 5 * 60;
+const WARN = 75,
+  CRIT = 90;
+const MINI_W = 30,
+  BAR_W = 280;
+
+const levelClass = (pct) =>
+  pct >= CRIT ? "cm-crit" : pct >= WARN ? "cm-warn" : "cm-ok";
+
+function fmtReset(iso) {
+  if (!iso) return "";
+  const t = GLib.DateTime.new_from_iso8601(iso, null);
+  if (!t) return "";
+  const secs = Math.floor(t.difference(GLib.DateTime.new_now_utc()) / 1e6);
+  if (secs <= 0) return "Resets now";
+  const d = Math.floor(secs / 86400),
+    h = Math.floor((secs % 86400) / 3600),
+    m = Math.floor((secs % 3600) / 60);
+  const left = d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+  return `Resets in ${left} · ${t.to_local().format("%a %H:%M")}`;
+}
+
+// Adwaita accent colours (org.gnome.desktop.interface accent-color).
+const ACCENTS = {
+  blue: "#3584e4",
+  teal: "#2190a4",
+  green: "#3a944a",
+  yellow: "#c88800",
+  orange: "#ed5b00",
+  red: "#e62d42",
+  pink: "#d56199",
+  purple: "#9141ac",
+  slate: "#6f8396",
+};
+let ifaceSettings = null;
+const liveBars = new Set();
+
+function accentColor() {
+  const name = ifaceSettings?.get_string("accent-color") ?? "blue";
+  return ACCENTS[name] ?? ACCENTS.blue;
+}
+
+// A track with a coloured fill whose width is set in pixels.
+// okColor: fill colour at normal levels (default: accent).
+function makeBar(trackClass, fillClass, width, okColor = null) {
+  const track = new St.Widget({
+    style_class: trackClass,
+    width,
+    y_align: Clutter.ActorAlign.CENTER,
+  });
+  const fill = new St.Widget({ style_class: `${fillClass} cm-ok`, width: 0 });
+  track.add_child(fill);
+  let level = "cm-ok";
+  const paint = () => {
+    fill.style =
+      level === "cm-ok"
+        ? `background-color: ${okColor ?? accentColor()};`
+        : null;
+  };
+  const bar = {
+    track,
+    paint,
+    set(pct) {
+      fill.width = Math.round(
+        (width * Math.min(Math.max(pct ?? 0, 0), 100)) / 100,
+      );
+      level = levelClass(pct ?? 0);
+      fill.style_class = `${fillClass} ${level}`;
+      paint();
+    },
+  };
+  liveBars.add(bar);
+  track.connect("destroy", () => liveBars.delete(bar));
+  paint();
+  return bar;
+}
+
+class UsageSection {
+  constructor(title) {
+    this.item = new PopupMenu.PopupBaseMenuItem({
+      reactive: false,
+      can_focus: false,
+    });
+    const box = new St.BoxLayout({
+      style_class: "cm-section",
+      orientation: Clutter.Orientation.VERTICAL,
+      x_expand: true,
+    });
+    const header = new St.BoxLayout({ x_expand: true });
+    header.add_child(
+      new St.Label({ text: title, style_class: "cm-title", x_expand: true }),
+    );
+    this.value = new St.Label({ text: "—", style_class: "cm-value" });
+    header.add_child(this.value);
+    this.bar = makeBar("cm-track", "cm-fill", BAR_W);
+    this.sub = new St.Label({ text: "", style_class: "cm-sub" });
+    box.add_child(header);
+    box.add_child(this.bar.track);
+    box.add_child(this.sub);
+    this.item.add_child(box);
+  }
+
+  update(entry) {
+    const pct = entry?.utilization;
+    this.value.text = pct == null ? "n/a" : `${Math.round(pct)}%`;
+    this.bar.set(pct);
+    this.sub.text = fmtReset(entry?.resets_at);
+  }
+}
+
+const Indicator = GObject.registerClass(
+  class Indicator extends PanelMenu.Button {
+    _init(ext) {
+      super._init(0.5, "Claude Meter");
+      this._ext = ext;
+      this._session = new Soup.Session({
+        timeout: 15,
+        user_agent: "claude-meter",
+      });
+
+      // Top bar: spark icon + two stacked mini bars + session %.
+      const box = new St.BoxLayout({
+        style_class: "cm-panel",
+        y_align: Clutter.ActorAlign.CENTER,
+      });
+      box.add_child(
+        new St.Label({ text: "✻", y_align: Clutter.ActorAlign.CENTER }),
+      );
+      const bars = new St.BoxLayout({
+        orientation: Clutter.Orientation.VERTICAL,
+        style: "spacing: 3px;",
+        y_align: Clutter.ActorAlign.CENTER,
+      });
+      this._miniS = makeBar("cm-mini-track", "cm-mini-fill", MINI_W, "#ffffff");
+      this._miniW = makeBar("cm-mini-track", "cm-mini-fill", MINI_W, "#ffffff");
+      bars.add_child(this._miniS.track);
+      bars.add_child(this._miniW.track);
+      box.add_child(bars);
+      this._pct = new St.Label({
+        text: "",
+        style_class: "cm-pct",
+        y_align: Clutter.ActorAlign.CENTER,
+      });
+      this._errMark = new St.Label({
+        text: "!",
+        style_class: "cm-err",
+        visible: false,
+        y_align: Clutter.ActorAlign.CENTER,
+      });
+      box.add_child(this._pct);
+      box.add_child(this._errMark);
+      this.add_child(box);
+
+      // Dropdown.
+      this._sess = new UsageSection("Session (5 hours)");
+      this._week = new UsageSection("Weekly");
+      this.menu.addMenuItem(this._sess.item);
+      this.menu.addMenuItem(this._week.item);
+      this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+      this.menu.addAction("Refresh now", () => this.refresh());
+      this.menu.addAction("Open usage page", () =>
+        Gio.AppInfo.launch_default_for_uri(USAGE_PAGE, null),
+      );
+
+      // At login the network is often not up yet: refresh as soon as it is.
+      this._netMon = Gio.NetworkMonitor.get_default();
+      this._netId = this._netMon.connect("network-changed", (_m, available) => {
+        if (available && this._failing) this.refresh();
+      });
+
+      // Startup failures (network/credentials not ready yet) are expected:
+      // don't flag them until this grace period has passed.
+      this._graceUntil =
+        GLib.get_monotonic_time() + STARTUP_GRACE_SECONDS * 1e6;
+      // When the grace period ends, flag a failure that is still ongoing.
+      this._graceId = GLib.timeout_add_seconds(
+        GLib.PRIORITY_DEFAULT,
+        STARTUP_GRACE_SECONDS,
+        () => {
+          this._graceId = 0;
+          if (this._failing) this._errMark.visible = true;
+          return GLib.SOURCE_REMOVE;
+        },
+      );
+      this.refresh();
+      this._timer = GLib.timeout_add_seconds(
+        GLib.PRIORITY_DEFAULT,
+        REFRESH_SECONDS,
+        () => {
+          this.refresh();
+          return GLib.SOURCE_CONTINUE;
+        },
+      );
+    }
+
+    _readToken() {
+      try {
+        const path = GLib.build_filenamev([
+          GLib.get_home_dir(),
+          ".claude",
+          ".credentials.json",
+        ]);
+        const [, bytes] = GLib.file_get_contents(path);
+        return JSON.parse(new TextDecoder().decode(bytes)).claudeAiOauth
+          .accessToken;
+      } catch {
+        return null;
+      }
+    }
+
+    refresh() {
+      const token = this._readToken();
+      if (!token) {
+        this._showError("Not signed in: run `claude` and log in");
+        this._scheduleRetry();
+        return;
+      }
+      const msg = Soup.Message.new("GET", USAGE_URL);
+      msg.request_headers.append("Authorization", `Bearer ${token}`);
+      msg.request_headers.append("anthropic-beta", "oauth-2025-04-20");
+      this._session.send_and_read_async(
+        msg,
+        GLib.PRIORITY_DEFAULT,
+        null,
+        (sess, res) => {
+          try {
+            const bytes = sess.send_and_read_finish(res);
+            const status = msg.get_status();
+            if (status === 401)
+              throw new Error("Login expired: open Claude Code to refresh it");
+            if (status !== 200)
+              throw new Error(`Usage request failed (HTTP ${status})`);
+            this._showData(
+              JSON.parse(new TextDecoder().decode(bytes.get_data())),
+            );
+          } catch (e) {
+            if (!this._destroyed) {
+              this._showError(e.message);
+              this._scheduleRetry();
+            }
+          }
+        },
+      );
+    }
+
+    // Retry quickly after a failure (5s, 10s, 20s, ... up to 2 min).
+    _scheduleRetry() {
+      this._failing = true;
+      if (this._retryId) return;
+      const delay = Math.min(5 * 2 ** (this._retries ?? 0), 120);
+      this._retries = (this._retries ?? 0) + 1;
+      this._retryId = GLib.timeout_add_seconds(
+        GLib.PRIORITY_DEFAULT,
+        delay,
+        () => {
+          this._retryId = 0;
+          this.refresh();
+          return GLib.SOURCE_REMOVE;
+        },
+      );
+    }
+
+    _showData(data) {
+      if (this._destroyed) return;
+      this._failing = false;
+      this._retries = 0;
+      if (this._retryId) {
+        GLib.source_remove(this._retryId);
+        this._retryId = 0;
+      }
+      const s = data.five_hour,
+        w = data.seven_day;
+      this._sess.update(s);
+      this._week.update(w);
+      this._miniS.set(s?.utilization);
+      this._miniW.set(w?.utilization);
+      this._pct.text =
+        s?.utilization == null ? "" : `${Math.round(s.utilization)}%`;
+      this._errMark.visible = false;
+    }
+
+    _showError(text) {
+      if (GLib.get_monotonic_time() < this._graceUntil) return;
+      this._errMark.visible = true;
+    }
+
+    destroy() {
+      this._destroyed = true;
+      if (this._timer) GLib.source_remove(this._timer);
+      if (this._retryId) GLib.source_remove(this._retryId);
+      if (this._graceId) GLib.source_remove(this._graceId);
+      if (this._netId) this._netMon.disconnect(this._netId);
+      this._session.abort();
+      super.destroy();
+    }
+  },
+);
+
+export default class ClaudeMeterExtension extends Extension {
+  enable() {
+    ifaceSettings = new Gio.Settings({
+      schema_id: "org.gnome.desktop.interface",
+    });
+    this._accentId = ifaceSettings.connect("changed::accent-color", () =>
+      liveBars.forEach((b) => b.paint()),
+    );
+    this._indicator = new Indicator(this);
+    Main.panel.addToStatusArea(this.uuid, this._indicator, 0, "right");
+  }
+
+  disable() {
+    this._indicator?.destroy();
+    this._indicator = null;
+    ifaceSettings?.disconnect(this._accentId);
+    ifaceSettings = null;
+    liveBars.clear();
+    this._indicator = null;
+  }
+}

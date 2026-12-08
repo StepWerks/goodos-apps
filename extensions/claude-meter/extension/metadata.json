@@ -1,0 +1,13 @@
+{
+  "uuid": "claude-meter@cbruno",
+  "name": "Claude Meter",
+  "description": "Shows Claude Code session and weekly usage in the top bar.",
+  "shell-version": [
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "url": "https://github.com/StepWerks/goodos-apps/tree/main/extensions/claude-meter",
+  "version-name": "1.0"
+}
