@@ -45,6 +45,9 @@ for i, app in enumerate(cat["apps"]):
         for p in app.get("remove_paths", []):
             if not p.startswith("~/") or "/../" in p or p.endswith("/..") or p.rstrip("/") == "~":
                 bad(f"remove_paths must be inside the home folder ('~/...'): {p!r}")
+    req = app.get("requires", [])
+    if not isinstance(req, list) or not all(isinstance(r, str) and r for r in req):
+        bad("requires must be a list of Ubuntu package names")
     for key in required:
         if not app.get(key):
             bad(f"missing '{key}'")

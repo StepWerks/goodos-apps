@@ -1332,6 +1332,45 @@
           "sha256": "36657bee779db4cf6c17f60cdbc8c29436a10712f066b35165b89de1c87d9e18"
         }
       }
+    },
+    {
+      "id": "lazyvim",
+      "name": "LazyVim",
+      "summary": "Neovim set up as a full IDE",
+      "description": "LazyVim turns Neovim into a ready-to-use code editor with file explorer, fuzzy finder, language servers, syntax highlighting and git integration. Installs Neovim 0.12.7 and the LazyVim starter config for your user only (no password needed); an existing Neovim config is kept as a backup. Run nvim in a terminal to start, and update plugins from inside with :Lazy.",
+      "developer": "LazyVim",
+      "homepage": "https://www.lazyvim.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/nvim.svg",
+      "category": "Development",
+      "type": "binary",
+      "package": "lazyvim",
+      "version": "0.12.7",
+      "install_args": [
+        "install"
+      ],
+      "requires": [
+        "git"
+      ],
+      "version_command": [
+        "~/.local/bin/nvim",
+        "--version"
+      ],
+      "remove_paths": [
+        "~/.local/bin/nvim",
+        "~/.local/share/goodos-nvim",
+        "~/.local/share/applications/goodos-lazyvim.desktop",
+        "~/.config/nvim",
+        "~/.local/share/nvim",
+        "~/.local/state/nvim",
+        "~/.cache/nvim"
+      ],
+      "self_updating": true,
+      "downloads": {
+        "all": {
+          "url": "https://raw.githubusercontent.com/StepWerks/goodos-apps/main/downloads/lazyvim-install.sh",
+          "sha256": "293c302c2e36ab656cd9afff740aa5130ebacd09afe305c7b3be7ba6421718b4"
+        }
+      }
     }
   ]
 }

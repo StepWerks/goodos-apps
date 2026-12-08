@@ -87,6 +87,9 @@ Set `"type"` on an entry. It defaults to `deb`.
   - `"self_updating": true` means App Center never offers updates, because the
     program updates itself.
 
+- **`requires`** (any type, optional): Ubuntu packages the app needs, such as
+  `["git"]`. App Center installs any that are missing before the app.
+
 ## Adding a release
 
 `tools/add-app.py` downloads a release's `.deb` and fills in `package`,
