@@ -1188,6 +1188,62 @@
       "package": "org.supertuxproject.SuperTux",
       "desktop_id": "org.supertuxproject.SuperTux.desktop",
       "version": "0.7.0.1"
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse IDE",
+      "summary": "An IDE for Java developers",
+      "description": "The Eclipse IDE for Java, with code completion, refactoring, debugging, Maven and Gradle support, Git integration and a huge plugin marketplace. Installed from Flathub.",
+      "developer": "The Eclipse Foundation",
+      "homepage": "https://www.eclipse.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/eclipse.svg",
+      "category": "Development",
+      "type": "flatpak",
+      "package": "org.eclipse.Java",
+      "desktop_id": "org.eclipse.Java.desktop",
+      "version": "4.41"
+    },
+    {
+      "id": "netbeans",
+      "name": "Apache NetBeans",
+      "summary": "An IDE for Java, PHP and web",
+      "description": "Apache's IDE for Java, PHP, HTML5 and JavaScript, with smart editing, a GUI builder, profiler, debugger and Maven, Gradle and Ant support. Installed from Flathub.",
+      "developer": "The Apache Software Foundation",
+      "homepage": "https://netbeans.apache.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/netbeans.svg",
+      "category": "Development",
+      "type": "flatpak",
+      "package": "org.apache.netbeans",
+      "desktop_id": "org.apache.netbeans.desktop",
+      "version": "32"
+    },
+    {
+      "id": "dosbox-staging",
+      "name": "DOSBox Staging",
+      "summary": "Play classic DOS games",
+      "description": "A modern, actively maintained DOSBox: run classic DOS games and programs, with improved sound, graphics shaders and sensible defaults. Installed from Flathub.",
+      "developer": "The DOSBox Staging Team",
+      "homepage": "https://www.dosbox-staging.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/dosbox-staging.svg",
+      "category": "Games",
+      "type": "flatpak",
+      "package": "io.github.dosbox-staging",
+      "desktop_id": "io.github.dosbox-staging.desktop",
+      "version": "0.83.1"
+    },
+    {
+      "id": "sqlitebrowser",
+      "name": "DB Browser for SQLite",
+      "summary": "Create and edit SQLite databases",
+      "description": "A visual tool to create, design, browse and edit SQLite database files, run SQL queries and import or export CSV. Installed from Flathub.",
+      "developer": "The DB4S Project",
+      "homepage": "https://sqlitebrowser.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/sqlitebrowser.svg",
+      "category": "Development",
+      "type": "flatpak",
+      "package": "org.sqlitebrowser.sqlitebrowser",
+      "desktop_id": "org.sqlitebrowser.sqlitebrowser.desktop",
+      "version": "3.13.1"
     }
   ]
 }
