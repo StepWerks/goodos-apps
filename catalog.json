@@ -1300,6 +1300,20 @@
       "package": "chromium-bsu",
       "desktop_id": "chromium-bsu.desktop",
       "version": "0.9.16.1"
+    },
+    {
+      "id": "tuxtype",
+      "name": "Tux Typing",
+      "summary": "Typing practice for kids",
+      "description": "Kids learn to type by helping Tux the penguin catch falling fish and zap comets by typing the letters and words on them, with lessons for each part of the keyboard. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
+      "developer": "Tux4Kids",
+      "homepage": "https://github.com/tux4kids/tuxtype",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/tuxtype.svg",
+      "category": "Education",
+      "type": "apt",
+      "package": "tuxtype",
+      "desktop_id": "tuxtype.desktop",
+      "version": "1.8.3"
     }
   ]
 }
