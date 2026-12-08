@@ -1314,6 +1314,20 @@
       "package": "tuxtype",
       "desktop_id": "tuxtype.desktop",
       "version": "1.8.3"
+    },
+    {
+      "id": "musescore",
+      "name": "MuseScore",
+      "summary": "Create, play and print sheet music",
+      "description": "Free music notation software: write scores for any instrument or ensemble, play them back with realistic sounds, and print or export to PDF, MIDI and MusicXML. Installed from Flathub.",
+      "developer": "MuseScore",
+      "homepage": "https://musescore.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/musescore.svg",
+      "category": "Audio & Video",
+      "type": "flatpak",
+      "package": "org.musescore.MuseScore",
+      "desktop_id": "org.musescore.MuseScore.desktop",
+      "version": "4.7.5"
     }
   ]
 }
