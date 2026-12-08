@@ -1151,6 +1151,43 @@
       "package": "com.github.xournalpp.xournalpp",
       "desktop_id": "com.github.xournalpp.xournalpp.desktop",
       "version": "1.3.8"
+    },
+    {
+      "id": "sublime-text",
+      "name": "Sublime Text",
+      "summary": "A sophisticated text editor for code",
+      "description": "A fast, polished code editor with multiple selections, a command palette, Goto Anything, split editing and a large package ecosystem. Free to evaluate; a license is needed for continued use. Sublime HQ's official app.",
+      "developer": "Sublime HQ",
+      "homepage": "https://www.sublimetext.com/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/sublime-text.svg",
+      "category": "Development",
+      "package": "sublime-text",
+      "desktop_id": "sublime_text.desktop",
+      "version": "4215",
+      "downloads": {
+        "amd64": {
+          "url": "https://download.sublimetext.com/sublime-text_build-4215_amd64.deb",
+          "sha256": "2b415807aff2ab197f0a33a24850a3aafa6dd6d9eb551158f5381c666140802b"
+        },
+        "arm64": {
+          "url": "https://download.sublimetext.com/sublime-text_build-4215_arm64.deb",
+          "sha256": "fcda1db47cb700226b92d351b2e99a28745c3d2bfe75a30fb00cac91936de960"
+        }
+      }
+    },
+    {
+      "id": "supertux",
+      "name": "SuperTux",
+      "summary": "Jump-and-run platformer with Tux",
+      "description": "A classic 2D side-scrolling platformer: run and jump Tux through icy worlds, collect coins and power-ups, and defeat enemies. Includes a level editor. Installed from Flathub.",
+      "developer": "The SuperTux Team",
+      "homepage": "https://www.supertux.org/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/supertux.svg",
+      "category": "Games",
+      "type": "flatpak",
+      "package": "org.supertuxproject.SuperTux",
+      "desktop_id": "org.supertuxproject.SuperTux.desktop",
+      "version": "0.7.0.1"
     }
   ]
 }
