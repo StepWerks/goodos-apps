@@ -1244,6 +1244,34 @@
       "package": "org.sqlitebrowser.sqlitebrowser",
       "desktop_id": "org.sqlitebrowser.sqlitebrowser.desktop",
       "version": "3.13.1"
+    },
+    {
+      "id": "fastmail",
+      "name": "Fastmail",
+      "summary": "Email, calendar and contacts",
+      "description": "Fastmail's official desktop app for your Fastmail account: fast email, calendars, contacts and notes, with offline access and notifications. Needs a Fastmail account. Installed from Flathub.",
+      "developer": "Fastmail",
+      "homepage": "https://www.fastmail.com/",
+      "icon": "https://dl.flathub.org/media/com/fastmail/Fastmail/3270a7f7d2080c56453c5b79d92a9c91/icons/128x128/com.fastmail.Fastmail.png",
+      "category": "Internet",
+      "type": "flatpak",
+      "package": "com.fastmail.Fastmail",
+      "desktop_id": "com.fastmail.Fastmail.desktop",
+      "version": "1.9.0"
+    },
+    {
+      "id": "gnucash",
+      "name": "GnuCash",
+      "summary": "Personal and small-business accounting",
+      "description": "Track bank accounts, stocks, income and expenses with double-entry accounting, plus reports, budgets, invoicing and payroll for small businesses. Installed from Flathub.",
+      "developer": "The GnuCash Project",
+      "homepage": "https://www.gnucash.org/",
+      "icon": "https://dl.flathub.org/media/org/gnucash/GnuCash/1a86a3cf1fcb0f8d45f915a88fa02491/icons/128x128/org.gnucash.GnuCash.png",
+      "category": "Office",
+      "type": "flatpak",
+      "package": "org.gnucash.GnuCash",
+      "desktop_id": "org.gnucash.GnuCash.desktop",
+      "version": "5.17"
     }
   ]
 }
