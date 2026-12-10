@@ -393,6 +393,20 @@
       "version": "stable"
     },
     {
+      "id": "firefox",
+      "name": "Firefox",
+      "summary": "Mozilla's fast, private web browser",
+      "description": "Mozilla's free, open-source browser with tracking protection on by default, sync across devices and thousands of add-ons. Its menus follow your GTK theme. Installed as Mozilla's official Firefox snap, as Ubuntu itself does, and it keeps itself updated.",
+      "developer": "Mozilla",
+      "homepage": "https://www.mozilla.org/firefox/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/firefox.svg",
+      "category": "Internet",
+      "type": "snap",
+      "package": "firefox",
+      "desktop_id": "firefox_firefox.desktop",
+      "version": "stable"
+    },
+    {
       "id": "mainline",
       "name": "Mainline Kernels",
       "summary": "Install the latest Linux kernels",
