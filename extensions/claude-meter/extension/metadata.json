@@ -9,5 +9,6 @@
     "51"
   ],
   "url": "https://github.com/StepWerks/goodos-apps/tree/main/extensions/claude-meter",
-  "version-name": "1.0"
+  "version-name": "1.0",
+  "goodos-topbar-app": true
 }
