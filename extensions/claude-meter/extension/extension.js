@@ -14,7 +14,7 @@ import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 const STARTUP_GRACE_SECONDS = 60;
 const USAGE_URL = "https://api.anthropic.com/api/oauth/usage";
 const USAGE_PAGE = "https://claude.ai/settings/usage";
-const REFRESH_SECONDS = 5 * 60;
+const REFRESH_SECONDS = 60;
 const WARN = 75,
   CRIT = 90;
 const MINI_W = 30,
@@ -167,7 +167,45 @@ const Indicator = GObject.registerClass(
       box.add_child(this._errMark);
       this.add_child(box);
 
-      // Dropdown.
+      // Dropdown: error banner (hidden until a fetch fails), then usage.
+      this._banner = new PopupMenu.PopupBaseMenuItem({
+        reactive: false,
+        can_focus: false,
+      });
+      this._banner.visible = false;
+      const bannerBox = new St.BoxLayout({
+        style_class: "cm-banner",
+        x_expand: true,
+      });
+      bannerBox.add_child(
+        new St.Icon({
+          icon_name: "dialog-warning-symbolic",
+          style_class: "cm-banner-icon",
+          y_align: Clutter.ActorAlign.START,
+        }),
+      );
+      const bannerText = new St.BoxLayout({
+        orientation: Clutter.Orientation.VERTICAL,
+        x_expand: true,
+      });
+      bannerText.add_child(
+        new St.Label({
+          text: "Couldn't update usage",
+          style_class: "cm-banner-title",
+        }),
+      );
+      this._bannerMsg = new St.Label({
+        text: "",
+        style_class: "cm-banner-msg",
+        width: BAR_W - 30,
+      });
+      this._bannerMsg.clutter_text.line_wrap = true;
+      this._bannerMsg.clutter_text.ellipsize = 0; // Pango.EllipsizeMode.NONE
+      bannerText.add_child(this._bannerMsg);
+      bannerBox.add_child(bannerText);
+      this._banner.add_child(bannerBox);
+      this.menu.addMenuItem(this._banner);
+
       this._sess = new UsageSection("Session (5 hours)");
       this._week = new UsageSection("Weekly");
       this.menu.addMenuItem(this._sess.item);
@@ -194,7 +232,7 @@ const Indicator = GObject.registerClass(
         STARTUP_GRACE_SECONDS,
         () => {
           this._graceId = 0;
-          if (this._failing) this._errMark.visible = true;
+          if (this._failing) this._setErrorShown(true);
           return GLib.SOURCE_REMOVE;
         },
       );
@@ -244,6 +282,10 @@ const Indicator = GObject.registerClass(
             const status = msg.get_status();
             if (status === 401)
               throw new Error("Login expired: open Claude Code to refresh it");
+            if (status === 429)
+              throw new Error(
+                "Too many requests (HTTP 429). Retrying shortly.",
+              );
             if (status !== 200)
               throw new Error(`Usage request failed (HTTP ${status})`);
             this._showData(
@@ -284,6 +326,7 @@ const Indicator = GObject.registerClass(
         GLib.source_remove(this._retryId);
         this._retryId = 0;
       }
+      this._hasData = true;
       const s = data.five_hour,
         w = data.seven_day;
       this._sess.update(s);
@@ -292,12 +335,22 @@ const Indicator = GObject.registerClass(
       this._miniW.set(w?.utilization);
       this._pct.text =
         s?.utilization == null ? "" : `${Math.round(s.utilization)}%`;
-      this._errMark.visible = false;
+      this._setErrorShown(false);
     }
 
     _showError(text) {
+      this._lastError = text;
+      this._bannerMsg.text = this._hasData
+        ? `${text}\nShowing the last values received.`
+        : text;
       if (GLib.get_monotonic_time() < this._graceUntil) return;
-      this._errMark.visible = true;
+      this._setErrorShown(true);
+    }
+
+    // The top-bar "!" and the dropdown banner always show together.
+    _setErrorShown(shown) {
+      this._errMark.visible = shown;
+      this._banner.visible = shown;
     }
 
     destroy() {

@@ -59,3 +59,23 @@
 .cm-crit {
   background-color: #ff8080;
 }
+
+.cm-banner {
+  spacing: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: rgba(232, 90, 90, 0.18);
+  border: 1px solid rgba(232, 90, 90, 0.45);
+}
+.cm-banner-icon {
+  icon-size: 16px;
+  color: #ff8080;
+  padding-top: 1px;
+}
+.cm-banner-title {
+  font-weight: bold;
+}
+.cm-banner-msg {
+  font-size: 0.95em;
+  color: rgba(255, 255, 255, 0.75);
+}
