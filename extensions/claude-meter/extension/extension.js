@@ -14,7 +14,10 @@ import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 const STARTUP_GRACE_SECONDS = 60;
 const USAGE_URL = "https://api.anthropic.com/api/oauth/usage";
 const USAGE_PAGE = "https://claude.ai/settings/usage";
-const REFRESH_SECONDS = 60;
+const REFRESH_SECONDS = 300;
+// After HTTP 429, wait at least this long (or the server's Retry-After), doubling per repeat.
+const RATE_LIMIT_MIN_SECONDS = 120,
+  RATE_LIMIT_MAX_SECONDS = 900;
 const WARN = 75,
   CRIT = 90;
 const MINI_W = 30,
@@ -50,6 +53,15 @@ const ACCENTS = {
 };
 let ifaceSettings = null;
 const liveBars = new Set();
+
+// Kept at module level so it survives disable/enable (GNOME turns the
+// extension off on screen lock and back on at unlock).
+const state = {
+  rateLimitedUntil: 0, // monotonic µs
+  rateLimitHits: 0,
+  lastSuccess: 0, // monotonic µs
+  lastData: null,
+};
 
 function accentColor() {
   const name = ifaceSettings?.get_string("accent-color") ?? "blue";
@@ -211,7 +223,7 @@ const Indicator = GObject.registerClass(
       this.menu.addMenuItem(this._sess.item);
       this.menu.addMenuItem(this._week.item);
       this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-      this.menu.addAction("Refresh now", () => this.refresh());
+      this.menu.addAction("Refresh now", () => this.refresh(true));
       this.menu.addAction("Open usage page", () =>
         Gio.AppInfo.launch_default_for_uri(USAGE_PAGE, null),
       );
@@ -236,12 +248,22 @@ const Indicator = GObject.registerClass(
           return GLib.SOURCE_REMOVE;
         },
       );
-      this.refresh();
+      // Re-enabled (e.g. after unlock): reuse recent data and any ongoing
+      // rate-limit wait instead of fetching straight away.
+      if (state.lastData) this._showData(state.lastData);
+      const now = GLib.get_monotonic_time();
+      if (now < state.rateLimitedUntil) {
+        this._failing = true;
+        this._scheduleRetry(Math.ceil((state.rateLimitedUntil - now) / 1e6));
+      } else if (now - state.lastSuccess >= REFRESH_SECONDS * 1e6) {
+        this.refresh();
+      }
       this._timer = GLib.timeout_add_seconds(
         GLib.PRIORITY_DEFAULT,
         REFRESH_SECONDS,
         () => {
-          this.refresh();
+          // A pending retry already covers the next fetch.
+          if (!this._retryId) this.refresh();
           return GLib.SOURCE_CONTINUE;
         },
       );
@@ -262,7 +284,16 @@ const Indicator = GObject.registerClass(
       }
     }
 
-    refresh() {
+    refresh(manual = false) {
+      // While rate-limited, skip all refreshes until the wait is over.
+      const left = state.rateLimitedUntil - GLib.get_monotonic_time();
+      if (left > 0) {
+        if (manual)
+          this._showError(
+            `Usage API is rate-limiting requests (HTTP 429). Trying again in ${Math.ceil(left / 60e6)} min.`,
+          );
+        return;
+      }
       const token = this._readToken();
       if (!token) {
         this._showError("Not signed in: run `claude` and log in");
@@ -279,18 +310,25 @@ const Indicator = GObject.registerClass(
         (sess, res) => {
           try {
             const bytes = sess.send_and_read_finish(res);
-            const status = msg.get_status();
+            // status_code is a plain uint; get_status() returns a Soup.Status
+            // enum, which throws for codes libsoup doesn't list (e.g. 429).
+            const status = msg.status_code;
             if (status === 401)
               throw new Error("Login expired: open Claude Code to refresh it");
-            if (status === 429)
-              throw new Error(
-                "Too many requests (HTTP 429). Retrying shortly.",
-              );
+            if (status === 429) {
+              if (!this._destroyed) this._handleRateLimit(msg);
+              return;
+            }
             if (status !== 200)
               throw new Error(`Usage request failed (HTTP ${status})`);
-            this._showData(
-              JSON.parse(new TextDecoder().decode(bytes.get_data())),
+            const data = JSON.parse(
+              new TextDecoder().decode(bytes.get_data()),
             );
+            state.rateLimitHits = 0;
+            state.rateLimitedUntil = 0;
+            state.lastSuccess = GLib.get_monotonic_time();
+            state.lastData = data;
+            this._showData(data);
           } catch (e) {
             if (!this._destroyed) {
               this._showError(e.message);
@@ -301,12 +339,39 @@ const Indicator = GObject.registerClass(
       );
     }
 
-    // Retry quickly after a failure (5s, 10s, 20s, ... up to 2 min).
-    _scheduleRetry() {
+    // HTTP 429: back off for the server's Retry-After if given, otherwise
+    // 2, 4, 8 ... up to 15 min, instead of the quick-retry schedule.
+    _handleRateLimit(msg) {
+      let wait = null;
+      const ra = msg.response_headers?.get_one("Retry-After");
+      if (ra && /^\d+$/.test(ra.trim())) wait = parseInt(ra, 10);
+      else if (ra && !isNaN(Date.parse(ra)))
+        wait = Math.ceil((Date.parse(ra) - Date.now()) / 1000);
+      const hits = state.rateLimitHits;
+      state.rateLimitHits = hits + 1;
+      wait ??= RATE_LIMIT_MIN_SECONDS * 2 ** hits;
+      wait = Math.max(RATE_LIMIT_MIN_SECONDS, Math.min(wait, RATE_LIMIT_MAX_SECONDS));
+      state.rateLimitedUntil = GLib.get_monotonic_time() + wait * 1e6;
+      const mins = Math.ceil(wait / 60);
+      this._showError(
+        `Usage API is rate-limiting requests (HTTP 429). Trying again in ${mins} min.`,
+      );
+      if (this._retryId) {
+        GLib.source_remove(this._retryId);
+        this._retryId = 0;
+      }
+      this._scheduleRetry(wait);
+    }
+
+    // Retry quickly after a failure (5s, 10s, 20s, ... up to 2 min),
+    // or after `delay` seconds when given.
+    _scheduleRetry(delay = null) {
       this._failing = true;
       if (this._retryId) return;
-      const delay = Math.min(5 * 2 ** (this._retries ?? 0), 120);
-      this._retries = (this._retries ?? 0) + 1;
+      if (delay == null) {
+        delay = Math.min(5 * 2 ** (this._retries ?? 0), 120);
+        this._retries = (this._retries ?? 0) + 1;
+      }
       this._retryId = GLib.timeout_add_seconds(
         GLib.PRIORITY_DEFAULT,
         delay,
