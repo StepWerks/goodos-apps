@@ -6,7 +6,7 @@ UUID="claude-meter@cbruno"
 DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 
 mkdir -p "$DEST"
-cp "$DIR"/extension/{metadata.json,extension.js,stylesheet.css} "$DEST/"
+cp "$DIR"/extension/{metadata.json,extension.js,stylesheet.css,stylesheet-light.css} "$DEST/"
 
 # Remove the older tray-app version if present.
 rm -f "$HOME/.config/autostart/claude-meter.desktop" "$HOME/.local/bin/claude-meter"

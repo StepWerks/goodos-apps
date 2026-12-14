@@ -69,8 +69,10 @@ function accentColor() {
 }
 
 // A track with a coloured fill whose width is set in pixels.
-// okColor: fill colour at normal levels (default: accent).
-function makeBar(trackClass, fillClass, width, okColor = null) {
+// okColor: fill colour at normal levels (default: accent; false: from CSS).
+// panel: top-bar bar. Fill and track take the bar's text colour (light and
+// dark bar) instead of the accent / warning colours; the popover keeps them.
+function makeBar(trackClass, fillClass, width, okColor = null, panel = false) {
   const track = new St.Widget({
     style_class: trackClass,
     width,
@@ -79,12 +81,26 @@ function makeBar(trackClass, fillClass, width, okColor = null) {
   const fill = new St.Widget({ style_class: `${fillClass} cm-ok`, width: 0 });
   track.add_child(fill);
   let level = "cm-ok";
+  const panelFg = () => {
+    if (!panel) return null;
+    // Light or dark bar alike (1.7): top-bar bars are the bar's text colour.
+    return track.peek_theme_node()?.get_foreground_color() ?? null;
+  };
   const paint = () => {
+    const fg = panelFg();
+    if (fg) {
+      const rgb = `${fg.red}, ${fg.green}, ${fg.blue}`;
+      fill.style = `background-color: rgb(${rgb});`;
+      track.style = `background-color: rgba(${rgb}, 0.22);`;
+      return;
+    }
+    track.style = null;
     fill.style =
-      level === "cm-ok"
+      level === "cm-ok" && okColor !== false
         ? `background-color: ${okColor ?? accentColor()};`
         : null;
   };
+  if (panel) track.connect("style-changed", paint);
   const bar = {
     track,
     paint,
@@ -159,8 +175,8 @@ const Indicator = GObject.registerClass(
         style: "spacing: 3px;",
         y_align: Clutter.ActorAlign.CENTER,
       });
-      this._miniS = makeBar("cm-mini-track", "cm-mini-fill", MINI_W, "#ffffff");
-      this._miniW = makeBar("cm-mini-track", "cm-mini-fill", MINI_W, "#ffffff");
+      this._miniS = makeBar("cm-mini-track", "cm-mini-fill", MINI_W, null, true);
+      this._miniW = makeBar("cm-mini-track", "cm-mini-fill", MINI_W, null, true);
       bars.add_child(this._miniS.track);
       bars.add_child(this._miniW.track);
       box.add_child(bars);

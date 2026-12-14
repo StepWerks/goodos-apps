@@ -1339,11 +1339,11 @@
       "category": "TopBar Apps",
       "type": "extension",
       "package": "claude-meter@cbruno",
-      "version": "1.2",
+      "version": "1.7",
       "downloads": {
         "all": {
           "url": "https://raw.githubusercontent.com/StepWerks/goodos-apps/main/downloads/claude-meter@cbruno.shell-extension.zip",
-          "sha256": "db244cb7a70caff2f7875a840d08ea47cd94f112e4145a1746ba1818f74452eb"
+          "sha256": "592be583509bb8213b8f0f7f784f84277f7101169312f034759f76e4836729d3"
         }
       }
     },
