@@ -39,17 +39,18 @@ function fmtReset(iso) {
   return `Resets in ${left} · ${t.to_local().format("%a %H:%M")}`;
 }
 
-// Adwaita accent colours (org.gnome.desktop.interface accent-color).
+// GoodOS (macOS) accent colours per org.gnome.desktop.interface accent-color,
+// same table as MAC in GoodOS's accentColors.js.
 const ACCENTS = {
-  blue: "#3584e4",
-  teal: "#2190a4",
-  green: "#3a944a",
-  yellow: "#c88800",
-  orange: "#ed5b00",
-  red: "#e62d42",
-  pink: "#d56199",
-  purple: "#9141ac",
-  slate: "#6f8396",
+  blue: "#2b8cff",
+  teal: "#30b0c7",
+  green: "#76c95b",
+  yellow: "#ffd033",
+  orange: "#ff9533",
+  red: "#ef5157",
+  pink: "#ff66ad",
+  purple: "#a550a7",
+  slate: "#8c8c8c",
 };
 let ifaceSettings = null;
 const liveBars = new Set();
