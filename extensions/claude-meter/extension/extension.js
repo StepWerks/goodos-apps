@@ -44,7 +44,7 @@ function fmtReset(iso) {
 const ACCENTS = {
   blue: "#2b8cff",
   teal: "#30b0c7",
-  green: "#76c95b",
+  green: "#26a69a",
   yellow: "#ffd033",
   orange: "#ff9533",
   red: "#ef5157",
