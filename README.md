@@ -89,6 +89,12 @@ Set `"type"` on an entry. It defaults to `deb`.
 
 - **`requires`** (any type, optional): Ubuntu packages the app needs, such as
   `["git"]`. App Center installs any that are missing before the app.
+- **`extra_debs`** (`deb` only, optional, inside an architecture's download):
+  more `.deb`s the app needs that Ubuntu's archive doesn't have, such as Docker
+  Desktop's `docker-ce-cli`. Each has its own `package`, `version`, `url` and
+  `sha256`, is checked like the main download, and is installed together with it.
+  One already installed at that version or newer is skipped. `add-app.py` keeps
+  them but doesn't update them.
 
 ## Adding a release
 

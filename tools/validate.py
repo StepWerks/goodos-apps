@@ -72,7 +72,19 @@ for i, app in enumerate(cat["apps"]):
                 bad(f"icon isn't an image: {head[:40]!r}")
         except OSError as e:
             bad(f"icon download failed: {e}")
+    # Every file to check: each architecture's download, then its extra_debs.
+    files = []
     for arch, dl in (app.get("downloads") or {}).items():
+        files.append((arch, dl, app.get("package"), dl.get("version", app.get("version"))))
+        extras = dl.get("extra_debs", [])
+        if extras and kind != "deb":
+            bad(f"[{arch}] only deb apps can have extra_debs")
+        for x in extras:
+            for key in ("package", "version"):
+                if not x.get(key):
+                    bad(f"[{arch}] extra_debs: missing '{key}'")
+            files.append((f"{arch} {x.get('package')}", x, x.get("package"), x.get("version")))
+    for arch, dl, want_pkg, want in files:
         url, sha = dl.get("url", ""), dl.get("sha256", "")
         if not url.startswith("https://"):
             bad(f"[{arch}] url must be https://")
@@ -93,9 +105,8 @@ for i, app in enumerate(cat["apps"]):
                 def field(n):
                     return subprocess.run(["dpkg-deb", "-f", t.name, n],
                                           capture_output=True, text=True).stdout.strip()
-                if field("Package") != app.get("package"):
+                if field("Package") != want_pkg:
                     bad(f"[{arch}] .deb is package '{field('Package')}'")
-                want = dl.get("version", app.get("version"))
                 if field("Version") != want:
                     bad(f"[{arch}] .deb is version '{field('Version')}', catalog says '{want}'")
 

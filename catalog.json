@@ -345,15 +345,18 @@
       "id": "libreoffice",
       "name": "LibreOffice",
       "summary": "Office suite: documents, spreadsheets, presentations",
-      "description": "Writer, Calc, Impress, Draw, Base and Math in one install. Opens and saves Microsoft Office files, and exports to PDF. Installed as Ubuntu's official LibreOffice snap, published by Canonical, so it updates automatically.",
+      "description": "Writer, Calc, Impress, Draw, Base and Math in one install. Opens and saves Microsoft Office files, and exports to PDF. Installed from Ubuntu's own packages, so it updates with the rest of the system.",
       "developer": "The Document Foundation",
       "homepage": "https://www.libreoffice.org/",
       "icon": "https://raw.githubusercontent.com/LibreOffice/core/master/sysui/desktop/icons/hicolor/256x256/apps/main.png",
       "category": "Office",
-      "type": "snap",
+      "type": "apt",
       "package": "libreoffice",
-      "desktop_id": "libreoffice_libreoffice.desktop",
-      "version": "stable"
+      "remove_packages": [
+        "libreoffice-common"
+      ],
+      "desktop_id": "libreoffice-startcenter.desktop",
+      "version": "26.8.2"
     },
     {
       "id": "brave",
@@ -1343,7 +1346,7 @@
       "downloads": {
         "all": {
           "url": "https://raw.githubusercontent.com/StepWerks/goodos-apps/main/downloads/claude-meter@cbruno.shell-extension.zip",
-          "sha256": "a870f3a2ae939a2ff4e2b41f511e6493e41c6a05a02e34d5864524082b944a6a"
+          "sha256": "02cfcd81ae23d100cb7cb4eb81fbe7eb2ee7b61b5f0f9ce284fc675c8cf0cdc6"
         }
       }
     },
@@ -1383,6 +1386,33 @@
         "all": {
           "url": "https://raw.githubusercontent.com/StepWerks/goodos-apps/main/downloads/lazyvim-install.sh",
           "sha256": "293c302c2e36ab656cd9afff740aa5130ebacd09afe305c7b3be7ba6421718b4"
+        }
+      }
+    },
+    {
+      "id": "docker-desktop",
+      "name": "Docker Desktop",
+      "summary": "Build and run containers",
+      "description": "Build, run and manage containers from one app. Includes Docker Engine, the docker command, Docker Compose and Kubernetes, running in a lightweight virtual machine. The computer needs hardware virtualization (KVM) turned on. Replaces Ubuntu's docker.io package if it is installed. Free for personal use, education and small businesses; larger companies need a paid subscription.",
+      "developer": "Docker Inc.",
+      "homepage": "https://www.docker.com/products/docker-desktop/",
+      "icon": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/Papirus/64x64/apps/docker-desktop.svg",
+      "category": "Development",
+      "package": "docker-desktop",
+      "desktop_id": "docker-desktop.desktop",
+      "version": "4.102.0-247973",
+      "downloads": {
+        "amd64": {
+          "url": "https://desktop.docker.com/linux/main/amd64/247973/docker-desktop-amd64.deb",
+          "sha256": "adefd45681a224a57734e818476b9b2e45a4c00ad74afbe232831e3acdab46af",
+          "extra_debs": [
+            {
+              "package": "docker-ce-cli",
+              "version": "5:29.9.3-1~ubuntu.26.10~stonking",
+              "url": "https://download.docker.com/linux/ubuntu/dists/stonking/pool/stable/amd64/docker-ce-cli_29.9.3-1~ubuntu.26.10~stonking_amd64.deb",
+              "sha256": "60c5149b1c487baf92f618bbb94fa27d74972dc84c395e3086d38e9896d8b951"
+            }
+          ]
         }
       }
     }

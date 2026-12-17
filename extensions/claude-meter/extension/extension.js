@@ -18,6 +18,9 @@ const REFRESH_SECONDS = 300;
 // After HTTP 429, wait at least this long (or the server's Retry-After), doubling per repeat.
 const RATE_LIMIT_MIN_SECONDS = 120,
   RATE_LIMIT_MAX_SECONDS = 900;
+// A 429 while the shown data is younger than this is not flagged: the meter
+// just backs off quietly and keeps the last values.
+const RATE_LIMIT_QUIET_SECONDS = 30 * 60;
 const WARN = 75,
   CRIT = 90;
 const MINI_W = 30,
@@ -49,7 +52,7 @@ const ACCENTS = {
   orange: "#ff9533",
   red: "#ef5157",
   pink: "#ff66ad",
-  purple: "#a550a7",
+  purple: "#a8359c",
   slate: "#8c8c8c",
 };
 let ifaceSettings = null;
@@ -57,10 +60,12 @@ const liveBars = new Set();
 
 // Kept at module level so it survives disable/enable (GNOME turns the
 // extension off on screen lock and back on at unlock).
+// Times are wall-clock (GLib.get_real_time): monotonic time stops during
+// suspend, which made hours-old data look fresh after resume.
 const state = {
-  rateLimitedUntil: 0, // monotonic µs
+  rateLimitedUntil: 0, // wall-clock µs
   rateLimitHits: 0,
-  lastSuccess: 0, // monotonic µs
+  lastSuccess: 0, // wall-clock µs
   lastData: null,
 };
 
@@ -248,8 +253,40 @@ const Indicator = GObject.registerClass(
       // At login the network is often not up yet: refresh as soon as it is.
       this._netMon = Gio.NetworkMonitor.get_default();
       this._netId = this._netMon.connect("network-changed", (_m, available) => {
-        if (available && this._failing) this.refresh();
+        if (available && (this._failing || this._stale())) this.refresh();
       });
+
+      // Resume from suspend: the refresh timer doesn't count suspended
+      // time, so fetch now (shortly, to let the network come back).
+      this._sleepSub = Gio.DBus.system.signal_subscribe(
+        "org.freedesktop.login1",
+        "org.freedesktop.login1.Manager",
+        "PrepareForSleep",
+        "/org/freedesktop/login1",
+        null,
+        Gio.DBusSignalFlags.NONE,
+        (_c, _s, _p, _i, _n, params) => {
+          const [sleeping] = params.deepUnpack();
+          if (sleeping) return;
+          this._graceUntil =
+            GLib.get_monotonic_time() + STARTUP_GRACE_SECONDS * 1e6;
+          this._refreshSoon(3);
+        },
+      );
+
+      // Claude Code renews the login token in ~/.claude/.credentials.json:
+      // when that file changes after a failure, retry straight away.
+      try {
+        const credFile = Gio.File.new_for_path(
+          GLib.build_filenamev([GLib.get_home_dir(), ".claude", ".credentials.json"]),
+        );
+        this._credMon = credFile.monitor_file(Gio.FileMonitorFlags.WATCH_MOVES, null);
+        this._credId = this._credMon.connect("changed", () => {
+          if (this._failing) this._refreshSoon(1);
+        });
+      } catch (e) {
+        console.warn(`Claude Meter: can't watch credentials: ${e.message}`);
+      }
 
       // Startup failures (network/credentials not ready yet) are expected:
       // don't flag them until this grace period has passed.
@@ -268,11 +305,11 @@ const Indicator = GObject.registerClass(
       // Re-enabled (e.g. after unlock): reuse recent data and any ongoing
       // rate-limit wait instead of fetching straight away.
       if (state.lastData) this._showData(state.lastData);
-      const now = GLib.get_monotonic_time();
+      const now = GLib.get_real_time();
       if (now < state.rateLimitedUntil) {
         this._failing = true;
         this._scheduleRetry(Math.ceil((state.rateLimitedUntil - now) / 1e6));
-      } else if (now - state.lastSuccess >= REFRESH_SECONDS * 1e6) {
+      } else if (this._stale()) {
         this.refresh();
       }
       this._timer = GLib.timeout_add_seconds(
@@ -284,6 +321,25 @@ const Indicator = GObject.registerClass(
           return GLib.SOURCE_CONTINUE;
         },
       );
+    }
+
+    // Last good data is older than one refresh period (wall clock).
+    _stale() {
+      return GLib.get_real_time() - state.lastSuccess >= REFRESH_SECONDS * 1e6;
+    }
+
+    // Refresh after `secs` seconds; repeated calls collapse into one.
+    _refreshSoon(secs) {
+      if (this._soonId) GLib.source_remove(this._soonId);
+      this._soonId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, secs, () => {
+        this._soonId = 0;
+        if (this._retryId) {
+          GLib.source_remove(this._retryId);
+          this._retryId = 0;
+        }
+        this.refresh();
+        return GLib.SOURCE_REMOVE;
+      });
     }
 
     _readToken() {
@@ -303,8 +359,9 @@ const Indicator = GObject.registerClass(
 
     refresh(manual = false) {
       // While rate-limited, skip all refreshes until the wait is over.
-      const left = state.rateLimitedUntil - GLib.get_monotonic_time();
+      const left = state.rateLimitedUntil - GLib.get_real_time();
       if (left > 0) {
+        this._scheduleRetry(Math.ceil(left / 1e6));
         if (manual)
           this._showError(
             `Usage API is rate-limiting requests (HTTP 429). Trying again in ${Math.ceil(left / 60e6)} min.`,
@@ -343,7 +400,7 @@ const Indicator = GObject.registerClass(
             );
             state.rateLimitHits = 0;
             state.rateLimitedUntil = 0;
-            state.lastSuccess = GLib.get_monotonic_time();
+            state.lastSuccess = GLib.get_real_time();
             state.lastData = data;
             this._showData(data);
           } catch (e) {
@@ -368,11 +425,17 @@ const Indicator = GObject.registerClass(
       state.rateLimitHits = hits + 1;
       wait ??= RATE_LIMIT_MIN_SECONDS * 2 ** hits;
       wait = Math.max(RATE_LIMIT_MIN_SECONDS, Math.min(wait, RATE_LIMIT_MAX_SECONDS));
-      state.rateLimitedUntil = GLib.get_monotonic_time() + wait * 1e6;
+      state.rateLimitedUntil = GLib.get_real_time() + wait * 1e6;
       const mins = Math.ceil(wait / 60);
-      this._showError(
-        `Usage API is rate-limiting requests (HTTP 429). Trying again in ${mins} min.`,
-      );
+      const text = `Usage API is rate-limiting requests (HTTP 429). Trying again in ${mins} min.`;
+      const age = GLib.get_real_time() - state.lastSuccess;
+      if (this._hasData && age < RATE_LIMIT_QUIET_SECONDS * 1e6) {
+        console.warn(`Claude Meter: ${text} (last data ${Math.round(age / 60e6)} min old, not flagged)`);
+        this._bannerMsg.text = `${text}\nShowing the last values received.`;
+        this._failing = true;
+      } else {
+        this._showError(text);
+      }
       if (this._retryId) {
         GLib.source_remove(this._retryId);
         this._retryId = 0;
@@ -417,10 +480,12 @@ const Indicator = GObject.registerClass(
       this._miniW.set(w?.utilization);
       this._pct.text =
         s?.utilization == null ? "" : `${Math.round(s.utilization)}%`;
+      this._lastError = null;
       this._setErrorShown(false);
     }
 
     _showError(text) {
+      if (text !== this._lastError) console.warn(`Claude Meter: ${text}`);
       this._lastError = text;
       this._bannerMsg.text = this._hasData
         ? `${text}\nShowing the last values received.`
@@ -440,7 +505,11 @@ const Indicator = GObject.registerClass(
       if (this._timer) GLib.source_remove(this._timer);
       if (this._retryId) GLib.source_remove(this._retryId);
       if (this._graceId) GLib.source_remove(this._graceId);
+      if (this._soonId) GLib.source_remove(this._soonId);
       if (this._netId) this._netMon.disconnect(this._netId);
+      if (this._sleepSub) Gio.DBus.system.signal_unsubscribe(this._sleepSub);
+      if (this._credId) this._credMon.disconnect(this._credId);
+      this._credMon?.cancel();
       this._session.abort();
       super.destroy();
     }

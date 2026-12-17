@@ -48,7 +48,7 @@ if entry is None:
 else:
     print(f"Updated {pkg}.")
 entry["version"] = version
-entry.setdefault("downloads", {})[arch] = {"url": args.deb, "sha256": sha}
+entry.setdefault("downloads", {}).setdefault(arch, {}).update(url=args.deb, sha256=sha)
 
 with open(args.catalog, "w") as f:
     json.dump(cat, f, indent=2)
